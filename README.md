@@ -12,8 +12,15 @@ Press `?` while typing a command—without pressing Enter or losing your line—
 - Safe handling of literal `?` characters (globs, quotes, URLs)
 - Packaged as a clean `.deb` for Debian
 
-## Planned MVP Commands
-`ip`, `ss`, `systemctl`, `journalctl`, `apt`, `ls`, `df`, `grep`
+## Quick Start
+```bash
+git clone https://github.com/Hemid204/bash-qhelp.git
+source bash-qhelp/src/bash-qhelp.sh
+```
+Toggle anytime with `bash-qhelp-off` and `bash-qhelp-on`.
+
+## Included MVP Commands
+`ip`, `ss`, `systemctl`, `journalctl`, `apt`, `ls`, `df`, `grep` (also works after `sudo`).
 
 ## Project Layout
 - `src/` — Bash plugin source files

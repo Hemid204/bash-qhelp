@@ -1,0 +1,20 @@
+# bash-qhelp command definitions: grep (GNU grep)
+# Format: <context><TAB><token><TAB><description>
+
+grep	-i	Ignore case distinctions
+grep	-r	Search directories recursively
+grep	-n	Prefix output with line numbers
+grep	-v	Invert match; select non-matching lines
+grep	-c	Print only a count of matching lines
+grep	-l	Print only names of matching files
+grep	-L	Print only names of non-matching files
+grep	-w	Match whole words only
+grep	-x	Match whole lines only
+grep	-E	Use extended regular expressions
+grep	-F	Interpret patterns as fixed strings
+grep	-o	Print only the matched parts of a line
+grep	-q	Quiet; suppress normal output
+grep	-A	Print NUM lines of trailing context
+grep	-B	Print NUM lines of leading context
+grep	-C	Print NUM lines of surrounding context
+grep	--color=auto	Highlight matching text

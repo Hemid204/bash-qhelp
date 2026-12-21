@@ -1,0 +1,17 @@
+# bash-qhelp command definitions: ls (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+ls	-l	Use long listing format
+ls	-a	Include entries starting with .
+ls	-A	Almost all; omit . and ..
+ls	-h	Print human-readable file sizes
+ls	-t	Sort by modification time, newest first
+ls	-S	Sort by file size, largest first
+ls	-r	Reverse order while sorting
+ls	-R	List subdirectories recursively
+ls	-d	List directories themselves, not contents
+ls	-1	List one file per line
+ls	-i	Print inode number of each file
+ls	-F	Append indicator to entries
+ls	--color=auto	Colorize output in interactive terminals
+ls	<cr>	

@@ -1,0 +1,36 @@
+# bash-qhelp command definitions: apt (Debian)
+# Format: <context><TAB><token><TAB><description>
+
+apt	update	Update list of available packages
+apt	upgrade	Upgrade installed packages safely
+apt	full-upgrade	Upgrade packages including removals
+apt	install	Install one or more packages
+apt	remove	Remove installed packages
+apt	purge	Remove packages and configuration files
+apt	autoremove	Remove unused automatic dependencies
+apt	search	Search package names and descriptions
+apt	show	Show detailed package information
+apt	list	List packages by status or name
+apt	clean	Erase downloaded archive files
+apt	edit-sources	Edit package source list
+
+apt list	--installed	List installed packages only
+apt list	--upgradable	List packages with updates available
+apt list	--all-versions	Show all available versions
+apt list	<cr>	
+
+apt upgrade	-y	Assume yes to prompts
+apt upgrade	--dry-run	Simulate actions without changes
+apt upgrade	<cr>	
+
+apt install	-y	Assume yes to prompts
+apt install	--no-install-recommends	Skip recommended packages
+apt install	--fix-broken	Attempt to fix broken dependencies
+apt install	--dry-run	Simulate actions without changes
+
+apt remove	-y	Assume yes to prompts
+apt remove	--purge	Also remove configuration files
+
+apt autoremove	-y	Assume yes to prompts
+apt autoremove	--purge	Also remove configuration files
+apt autoremove	<cr>	

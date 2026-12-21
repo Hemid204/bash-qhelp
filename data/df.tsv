@@ -1,0 +1,13 @@
+# bash-qhelp command definitions: df (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+df	-h	Print human-readable sizes (powers of 1024)
+df	-H	Print human-readable sizes (powers of 1000)
+df	-T	Print filesystem type
+df	-i	List inode information instead of blocks
+df	-t	Limit listing to specified filesystem type
+df	-x	Exclude specified filesystem type
+df	-a	Include pseudo and empty filesystems
+df	-l	Limit listing to local filesystems
+df	--total	Produce a grand total row
+df	<cr>	
