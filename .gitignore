@@ -1,0 +1,28 @@
+# Şəxsi / lokal iş qeydləri (GitHub-a getmir)
+AGENTS.md
+STATUS.md
+private/
+
+# Debian paket yığma nəticələri
+*.deb
+*.buildinfo
+*.changes
+*.dsc
+*.tar.gz
+*.tar.xz
+*.upload
+debian/.debhelper/
+debian/files
+debian/*.log
+debian/*.substvars
+debian/bash-qhelp/
+
+# Sistem və redaktor faylları
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
