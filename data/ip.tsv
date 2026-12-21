@@ -1,0 +1,62 @@
+# bash-qhelp command definitions: ip (iproute2)
+# Format: <context><TAB><token><TAB><description>
+
+ip	addr	Protocol IP address management
+ip	link	Network device configuration
+ip	route	Routing table management
+ip	neigh	ARP/NDP neighbor cache management
+ip	rule	Routing policy database management
+ip	netns	Network namespace management
+ip	maddr	Multicast address management
+ip	-4	Use IPv4 protocol family only
+ip	-6	Use IPv6 protocol family only
+ip	-br	Print brief output
+ip	-c	Use colored output
+ip	-h	Print human-readable statistics
+
+ip addr	show	Display protocol addresses
+ip addr	add	Add a new protocol address
+ip addr	del	Delete a protocol address
+ip addr	flush	Flush protocol addresses
+ip addr	replace	Add or replace a protocol address
+ip addr	<cr>	
+
+ip addr show	dev	Filter by network device name
+ip addr show	up	Show running interfaces only
+ip addr show	scope	Filter by address scope
+ip addr show	<cr>	
+
+ip link	show	Display network device attributes
+ip link	set	Change network device attributes
+ip link	add	Add a virtual network link
+ip link	del	Delete a virtual network link
+ip link	<cr>	
+
+ip link set	dev	Specify network device name
+ip link set	up	Bring interface up
+ip link set	down	Bring interface down
+ip link set	mtu	Set maximum transmission unit
+ip link set	name	Rename network device
+
+ip route	show	Display routing table
+ip route	add	Add a new route
+ip route	del	Delete a route
+ip route	replace	Add or replace a route
+ip route	get	Look up route to a destination
+ip route	flush	Flush routing table
+ip route	<cr>	
+
+ip route show	default	Show default route only
+ip route show	dev	Filter by output device
+ip route show	table	Show specific routing table
+ip route show	<cr>	
+
+ip route add	default	Add a default gateway route
+ip route add	via	Specify next-hop gateway address
+ip route add	dev	Specify output network device
+
+ip neigh	show	Display neighbor cache entries
+ip neigh	add	Add a neighbor entry
+ip neigh	del	Delete a neighbor entry
+ip neigh	flush	Flush neighbor cache
+ip neigh	<cr>	
