@@ -1,0 +1,32 @@
+# bash-qhelp command definitions: journalctl (systemd)
+# Format: <context><TAB><token><TAB><description>
+
+journalctl	-u	Show messages for a specific unit
+journalctl	-f	Follow new journal entries live
+journalctl	-n	Number of recent lines to show
+journalctl	-b	Show messages from current or selected boot
+journalctl	-p	Filter by priority level
+journalctl	-e	Jump to the end of the journal
+journalctl	-r	Show newest entries first
+journalctl	-k	Show kernel messages only
+journalctl	--since	Show entries newer than specified date/time
+journalctl	--until	Show entries older than specified date/time
+journalctl	--no-pager	Do not pipe output into a pager
+journalctl	--disk-usage	Show disk space used by journal
+journalctl	--list-boots	List recorded boots
+journalctl	<cr>	
+
+journalctl -u	<unit>	Systemd unit name (e.g. ssh, nginx)
+
+journalctl -b	0	Current boot
+journalctl -b	-1	Previous boot
+journalctl -b	<cr>	
+
+journalctl -p	emerg	Priority 0: system is unusable
+journalctl -p	alert	Priority 1: action must be taken immediately
+journalctl -p	crit	Priority 2: critical conditions
+journalctl -p	err	Priority 3: error conditions
+journalctl -p	warning	Priority 4: warning conditions
+journalctl -p	notice	Priority 5: normal but significant
+journalctl -p	info	Priority 6: informational messages
+journalctl -p	debug	Priority 7: debug-level messages

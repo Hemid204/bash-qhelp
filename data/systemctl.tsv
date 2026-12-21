@@ -1,0 +1,38 @@
+# bash-qhelp command definitions: systemctl (systemd)
+# Format: <context><TAB><token><TAB><description>
+
+systemctl	status	Show runtime status of units
+systemctl	start	Start one or more units
+systemctl	stop	Stop one or more units
+systemctl	restart	Start or restart units
+systemctl	reload	Reload unit configuration
+systemctl	enable	Enable unit at boot
+systemctl	disable	Disable unit at boot
+systemctl	is-active	Check whether units are active
+systemctl	is-enabled	Check whether unit files are enabled
+systemctl	list-units	List loaded units
+systemctl	list-unit-files	List installed unit files
+systemctl	daemon-reload	Reload systemd manager configuration
+systemctl	mask	Mask unit so it cannot be started
+systemctl	unmask	Unmask a masked unit
+systemctl	--failed	Show only failed units
+systemctl	--user	Connect to user service manager
+systemctl	--no-pager	Do not pipe output into a pager
+systemctl	<cr>	
+
+systemctl status	--no-pager	Do not pipe output into a pager
+systemctl status	-l	Do not ellipsize lines
+systemctl status	-n	Number of journal lines to show
+systemctl status	<cr>	
+
+systemctl enable	--now	Also start the unit immediately
+
+systemctl disable	--now	Also stop the unit immediately
+
+systemctl list-units	--type=service	List service units only
+systemctl list-units	--state=running	List running units only
+systemctl list-units	--failed	Show only failed units
+systemctl list-units	--all	Show loaded and inactive units
+systemctl list-units	<cr>	
+
+systemctl daemon-reload	<cr>	

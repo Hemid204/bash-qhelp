@@ -1,0 +1,26 @@
+# bash-qhelp command definitions: ss (iproute2)
+# Format: <context><TAB><token><TAB><description>
+
+ss	-t	Display TCP sockets
+ss	-u	Display UDP sockets
+ss	-l	Display listening sockets only
+ss	-a	Display listening and non-listening sockets
+ss	-n	Do not resolve service names
+ss	-p	Show process using socket
+ss	-4	Display IPv4 sockets only
+ss	-6	Display IPv6 sockets only
+ss	-s	Print socket summary statistics
+ss	-r	Resolve numeric addresses and ports
+ss	-i	Show internal TCP information
+ss	-o	Show timer information
+ss	-x	Display Unix domain sockets
+ss	state	Filter sockets by state
+ss	<cr>	
+
+ss state	established	Connected TCP sockets
+ss state	listen	Listening sockets
+ss state	syn-sent	Active connection attempts
+ss state	time-wait	Waiting after close
+ss state	close-wait	Waiting for local close
+ss state	closed	Unused sockets
+ss state	all	All socket states

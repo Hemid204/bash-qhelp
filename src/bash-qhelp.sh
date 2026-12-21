@@ -39,7 +39,7 @@ _bash_qhelp_list_commands() {
                 _bash_qhelp_print_header
                 found=1
             fi
-            printf '  %-14s %s\n' "$cmd" "Available command help"
+            printf '  %-16s %s\n' "$cmd" "Available command help"
         fi
     done
 
@@ -75,7 +75,7 @@ _bash_qhelp_lookup() {
         if [[ "${tokens[i]}" == "<cr>" ]]; then
             printf '  <cr>\n'
         else
-            printf '  %-14s %s\n' "${tokens[i]}" "${descs[i]}"
+            printf '  %-16s %s\n' "${tokens[i]}" "${descs[i]}"
         fi
     done
     return 0
@@ -150,8 +150,17 @@ _bash_qhelp_handle() {
         return
     fi
 
-    # Empty line or typing the command name itself.
-    if [[ -z "$context_str" ]]; then
+    # Normalize internal spacing so "ip   addr" matches "ip addr", and skip a leading "sudo".
+    local -a words=()
+    if [[ -n "$context_str" ]]; then
+        read -ra words <<< "$context_str"
+        if [[ "${words[0]}" == "sudo" ]]; then
+            words=("${words[@]:1}")
+        fi
+    fi
+
+    # Empty line, bare "sudo", or typing the command name itself.
+    if ((${#words[@]} == 0)); then
         if _bash_qhelp_list_commands "$prefix"; then
             return
         fi
@@ -164,9 +173,6 @@ _bash_qhelp_handle() {
         return
     fi
 
-    # Normalize internal spacing so "ip   addr" matches "ip addr".
-    local -a words=()
-    read -ra words <<< "$context_str"
     local cmd="${words[0]}"
     local context="${words[*]}"
     local data_file="$BASH_QHELP_DATA_DIR/${cmd}.tsv"
