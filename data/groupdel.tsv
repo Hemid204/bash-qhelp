@@ -1,0 +1,4 @@
+# bash-qhelp command definitions: groupdel (passwd)
+# Format: <context><TAB><token><TAB><description>
+
+groupdel	-f	Delete group even if primary for a user

@@ -1,0 +1,11 @@
+# bash-qhelp command definitions: du (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+du	-h	Print human-readable sizes
+du	-s	Display only a total per argument
+du	-a	Write counts for all files too
+du	-c	Produce a grand total
+du	-d	Limit directory depth (e.g. -d 1)
+du	--max-depth=1	Show one level of subdirectories
+du	--exclude	Exclude files matching pattern
+du	<cr>	

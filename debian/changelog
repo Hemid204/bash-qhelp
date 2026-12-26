@@ -1,3 +1,12 @@
+bash-qhelp (0.3.0) unstable; urgency=medium
+
+  * Expand command definitions from 16 to 71 commands covering GNU/Linux
+    core administration, help/lookup, system info, hardware, text processing,
+    file management, archives, shell/environment, users/groups, and networking.
+  * Update tests, README, and bash-qhelp(7) man page accordingly.
+
+ -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 17:00:00 +0400
+
 bash-qhelp (0.2.0) unstable; urgency=medium
 
   * Expand command definitions from 8 to 16 commands:

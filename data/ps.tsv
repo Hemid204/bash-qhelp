@@ -1,0 +1,11 @@
+# bash-qhelp command definitions: ps (procps)
+# Format: <context><TAB><token><TAB><description>
+
+ps	aux	Show all running processes (BSD)
+ps	-ef	Show all processes full format (POSIX)
+ps	-e	Select all processes
+ps	-f	Full-format listing
+ps	-u	Select processes by effective user
+ps	-p	Select processes by PID
+ps	--sort	Sort output by column
+ps	<cr>	

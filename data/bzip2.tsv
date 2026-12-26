@@ -1,0 +1,10 @@
+# bash-qhelp command definitions: bzip2 (bzip2)
+# Format: <context><TAB><token><TAB><description>
+
+bzip2	-d	Decompress (same as bunzip2)
+bzip2	-k	Keep original input file
+bzip2	-v	Verbose output
+bzip2	-c	Write output to stdout
+bzip2	-t	Test compressed file integrity
+bzip2	-9	Best compression ratio (default)
+bzip2	-1	Fastest compression

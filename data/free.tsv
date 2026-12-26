@@ -1,0 +1,10 @@
+# bash-qhelp command definitions: free (procps)
+# Format: <context><TAB><token><TAB><description>
+
+free	-h	Show human-readable units
+free	-m	Show output in mebibytes
+free	-g	Show output in gibibytes
+free	-t	Show total RAM + swap line
+free	-s	Repeat output every N seconds
+free	-w	Wide output (separate buffers/cache)
+free	<cr>	

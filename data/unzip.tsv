@@ -1,0 +1,10 @@
+# bash-qhelp command definitions: unzip (Info-ZIP)
+# Format: <context><TAB><token><TAB><description>
+
+unzip	-l	List archive contents
+unzip	-d	Extract files into directory
+unzip	-t	Test archive integrity
+unzip	-o	Overwrite files without prompting
+unzip	-n	Never overwrite existing files
+unzip	-q	Quiet mode
+unzip	-v	List contents verbosely

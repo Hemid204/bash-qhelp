@@ -1,0 +1,8 @@
+# bash-qhelp command definitions: file (file)
+# Format: <context><TAB><token><TAB><description>
+
+file	-i	Output MIME type strings
+file	-b	Brief mode (omit filenames)
+file	-L	Follow symbolic links
+file	-z	Inspect inside compressed files
+file	-s	Read block and character special files

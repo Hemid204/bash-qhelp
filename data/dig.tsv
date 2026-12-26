@@ -1,0 +1,15 @@
+# bash-qhelp command definitions: dig (bind9-dnsutils)
+# Format: <context><TAB><token><TAB><description>
+
+dig	+short	Print short answer only
+dig	+trace	Trace delegation from root servers
+dig	+noall	Suppress all output sections
+dig	+answer	Display the answer section
+dig	-x	Reverse DNS lookup for IP address
+dig	A	IPv4 address record
+dig	AAAA	IPv6 address record
+dig	MX	Mail exchange record
+dig	NS	Name server record
+dig	TXT	Text record
+dig	CNAME	Canonical name alias record
+dig	PTR	Pointer (reverse lookup) record

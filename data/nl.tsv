@@ -1,0 +1,13 @@
+# bash-qhelp command definitions: nl (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+nl	-b	Body line numbering style
+nl	-n	Line number format (ln, rn, rz)
+nl	-w	Number of columns for line numbers
+nl	-s	Separator string after line number
+nl	-v	Starting line number
+nl	-i	Line number increment
+
+nl -b	a	Number all lines (including empty)
+nl -b	t	Number only non-empty lines
+nl -b	n	Do not number lines

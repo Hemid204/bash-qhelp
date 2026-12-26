@@ -1,0 +1,13 @@
+# bash-qhelp command definitions: netstat (net-tools)
+# Format: <context><TAB><token><TAB><description>
+
+netstat	-t	Display TCP connections
+netstat	-u	Display UDP connections
+netstat	-l	Show listening sockets only
+netstat	-a	Show all sockets
+netstat	-n	Show numeric addresses and ports
+netstat	-p	Show PID and program name
+netstat	-r	Display kernel routing table
+netstat	-i	Display network interfaces
+netstat	-s	Display per-protocol statistics
+netstat	<cr>	

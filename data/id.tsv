@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: id (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+id	-u	Print only effective user ID
+id	-g	Print only effective group ID
+id	-G	Print all group IDs
+id	-n	Print names instead of numbers
+id	-r	Print real ID instead of effective ID
+id	<cr>	

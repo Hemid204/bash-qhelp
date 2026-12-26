@@ -1,0 +1,19 @@
+# bash-qhelp command definitions: useradd (passwd)
+# Format: <context><TAB><token><TAB><description>
+
+useradd	-m	Create user home directory
+useradd	-M	Do not create home directory
+useradd	-d	Specify home directory path
+useradd	-s	Specify login shell
+useradd	-g	Set primary group name or GID
+useradd	-G	Set supplementary groups list
+useradd	-u	Specify numeric user ID (UID)
+useradd	-c	Add comment (GECOS) field
+useradd	-r	Create a system account
+useradd	-e	Set account expiry date (YYYY-MM-DD)
+useradd	-k	Specify skeleton directory (with -m)
+
+useradd -s	/bin/bash	Standard interactive Bash shell
+useradd -s	/bin/sh	POSIX system shell
+useradd -s	/usr/sbin/nologin	Disable interactive login
+useradd -s	/bin/false	Exit immediately on login

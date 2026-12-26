@@ -1,0 +1,13 @@
+# bash-qhelp command definitions: adduser (Debian adduser)
+# Format: <context><TAB><token><TAB><description>
+
+adduser	--system	Create a system user account
+adduser	--group	Create a group with the same name
+adduser	--home	Set user home directory
+adduser	--shell	Set login shell
+adduser	--no-create-home	Do not create home directory
+adduser	--disabled-password	Disable password login initially
+adduser	--disabled-login	Disable login completely
+adduser	--ingroup	Add user to existing primary group
+adduser	--uid	Specify numeric UID
+adduser	--gecos	Set user GECOS comment non-interactively

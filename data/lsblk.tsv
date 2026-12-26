@@ -1,0 +1,12 @@
+# bash-qhelp command definitions: lsblk (util-linux)
+# Format: <context><TAB><token><TAB><description>
+
+lsblk	-f	Show filesystem info (FSTYPE, UUID, label)
+lsblk	-a	Include empty and all devices
+lsblk	-o	Specify output columns
+lsblk	-p	Print full device paths
+lsblk	-b	Print sizes in bytes
+lsblk	-J	Output in JSON format
+lsblk	-l	Use list format instead of tree
+lsblk	-d	Omit slave/child devices
+lsblk	<cr>	

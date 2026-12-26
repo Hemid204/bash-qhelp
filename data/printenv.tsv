@@ -1,0 +1,5 @@
+# bash-qhelp command definitions: printenv (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+printenv	-0	End each output line with NUL
+printenv	<cr>	

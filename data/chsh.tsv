@@ -1,0 +1,10 @@
+# bash-qhelp command definitions: chsh (passwd)
+# Format: <context><TAB><token><TAB><description>
+
+chsh	-s	Specify new login shell
+chsh	<cr>	
+
+chsh -s	/bin/bash	Standard interactive Bash shell
+chsh -s	/bin/sh	POSIX system shell
+chsh -s	/usr/sbin/nologin	Disable interactive login
+chsh -s	/bin/false	Exit immediately on login

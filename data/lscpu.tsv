@@ -1,0 +1,8 @@
+# bash-qhelp command definitions: lscpu (util-linux)
+# Format: <context><TAB><token><TAB><description>
+
+lscpu	-e	Display extended readable table
+lscpu	-p	Print parsable format
+lscpu	-J	Output in JSON format
+lscpu	-C	Display CPU cache details
+lscpu	<cr>	

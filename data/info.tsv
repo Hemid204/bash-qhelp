@@ -1,0 +1,8 @@
+# bash-qhelp command definitions: info (GNU texinfo)
+# Format: <context><TAB><token><TAB><description>
+
+info	-k	Look up STRING in all indices
+info	-w	Print physical location of info file
+info	-f	Specify info manual file to read
+info	-a	Display all matching manuals
+info	<cr>	

@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: rm (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+rm	-r	Remove directories recursively
+rm	-f	Ignore nonexistent files, never prompt
+rm	-i	Prompt before every removal
+rm	-I	Prompt once before removing >3 files
+rm	-v	Explain what is being removed
+rm	-d	Remove empty directories

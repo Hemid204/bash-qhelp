@@ -1,0 +1,11 @@
+# bash-qhelp command definitions: sort (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+sort	-r	Reverse sort order
+sort	-n	Compare by numeric value
+sort	-h	Compare human-readable sizes (2K, 1G)
+sort	-u	Output unique lines only
+sort	-f	Ignore letter case
+sort	-k	Sort by specified key field
+sort	-t	Specify field separator character
+sort	-o	Write result to file instead of stdout

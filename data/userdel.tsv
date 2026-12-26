@@ -1,0 +1,5 @@
+# bash-qhelp command definitions: userdel (passwd)
+# Format: <context><TAB><token><TAB><description>
+
+userdel	-r	Remove home directory and mail spool
+userdel	-f	Force removal even if logged in

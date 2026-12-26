@@ -1,0 +1,7 @@
+# bash-qhelp command definitions: whereis (util-linux)
+# Format: <context><TAB><token><TAB><description>
+
+whereis	-b	Search only for binaries
+whereis	-m	Search only for manual pages
+whereis	-s	Search only for source files
+whereis	-l	Output list of effective lookup paths

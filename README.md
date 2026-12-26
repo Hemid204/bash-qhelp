@@ -33,11 +33,15 @@ source bash-qhelp/src/bash-qhelp.sh
 ```
 Toggle anytime with `bash-qhelp-off` and `bash-qhelp-on`.
 
-## Included Commands (16)
-- **Networking:** `ip`, `ss`, `ssh`
-- **System & Services:** `systemctl`, `journalctl`, `apt`
-- **Users & Groups:** `usermod`, `getent`, `passwd`, `gpasswd`
-- **Files & Text:** `ls`, `df`, `grep`, `find`, `tar`
+## Included Commands (71)
+- **Networking:** `ip`, `ss`, `netstat`, `ping`, `dig`, `ssh`
+- **System, Services & Hardware:** `systemctl`, `journalctl`, `apt`, `uname`, `hostname`, `uptime`, `date`, `free`, `du`, `df`, `lsblk`, `lscpu`, `lshw`, `lsusb`, `ps`
+- **Users, Groups & Privileges:** `useradd`, `userdel`, `adduser`, `usermod`, `groupadd`, `groupdel`, `passwd`, `chage`, `gpasswd`, `getent`, `chsh`, `id`, `groups`, `su`, `sudo`
+- **Help & Lookup:** `man`, `whatis`, `apropos`, `info`, `which`, `whereis`
+- **Files & Directories:** `ls`, `mkdir`, `rm`, `cp`, `mv`, `touch`, `find`, `locate`
+- **Text & Content:** `cat`, `nl`, `head`, `tail`, `less`, `wc`, `sort`, `cut`, `tr`, `grep`, `file`
+- **Archives:** `tar`, `gzip`, `bzip2`, `zip`, `unzip`
+- **Shell & Environment:** `history`, `alias`, `env`, `printenv`
 - **Version Control:** `git`
 
 Prefixing any supported command with `sudo` works automatically.

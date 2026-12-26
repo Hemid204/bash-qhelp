@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: tail (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+tail	-n	Print last N lines (default 10)
+tail	-f	Follow appended data as file grows
+tail	-F	Follow file and retry if rotated
+tail	-c	Print last N bytes
+tail	-q	Never print file name headers
+tail	-v	Always print file name headers

@@ -1,4 +1,4 @@
-.TH BASH\-QHELP 7 "December 2026" "bash\-qhelp 0.2.0" "Miscellaneous Information Manual"
+.TH BASH\-QHELP 7 "December 2026" "bash\-qhelp 0.3.0" "Miscellaneous Information Manual"
 .SH NAME
 bash\-qhelp \- Cisco IOS \(aq?\(aq style context\-sensitive help plugin for Bash
 .SH DESCRIPTION
@@ -35,22 +35,37 @@ Restore the default literal
 .B ?
 behavior.
 .SH SUPPORTED COMMAND DEFINITIONS
-.BR ip ,
-.BR ss ,
-.BR systemctl ,
-.BR journalctl ,
-.BR apt ,
-.BR ls ,
-.BR df ,
-.BR grep ,
-.BR usermod ,
-.BR getent ,
-.BR passwd ,
-.BR gpasswd ,
-.BR find ,
-.BR tar ,
-.BR ssh ,
-.BR git .
+Includes 71 command definition files installed under
+.IR /usr/share/bash\-qhelp/data :
+.TP
+.B Networking
+ip, ss, netstat, ping, dig, ssh
+.TP
+.B System, Services & Hardware
+systemctl, journalctl, apt, uname, hostname, uptime, date, free, du, df,
+lsblk, lscpu, lshw, lsusb, ps
+.TP
+.B Users, Groups & Privileges
+useradd, userdel, adduser, usermod, groupadd, groupdel, passwd, chage,
+gpasswd, getent, chsh, id, groups, su, sudo
+.TP
+.B Help & Lookup
+man, whatis, apropos, info, which, whereis
+.TP
+.B Files & Directories
+ls, mkdir, rm, cp, mv, touch, find, locate
+.TP
+.B Text & Content
+cat, nl, head, tail, less, wc, sort, cut, tr, grep, file
+.TP
+.B Archives
+tar, gzip, bzip2, zip, unzip
+.TP
+.B Shell & Environment
+history, alias, env, printenv
+.TP
+.B Version Control
+git
 .PP
 Pressing
 .B ?

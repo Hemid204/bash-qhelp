@@ -1,0 +1,5 @@
+# bash-qhelp command definitions: alias (Bash builtin)
+# Format: <context><TAB><token><TAB><description>
+
+alias	-p	Print all aliases in reusable form
+alias	<cr>	

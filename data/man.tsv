@@ -1,0 +1,12 @@
+# bash-qhelp command definitions: man (man-db)
+# Format: <context><TAB><token><TAB><description>
+
+man	-k	Search short descriptions (apropos)
+man	-f	Show brief one-line description (whatis)
+man	-a	Display all matching manual pages
+man	-w	Print file path of manual page
+man	-K	Full-text search across all pages
+man	1	Executable programs or shell commands
+man	5	File formats and conventions
+man	7	Miscellaneous (macro packages, conventions)
+man	8	System administration commands

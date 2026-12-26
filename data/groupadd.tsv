@@ -1,0 +1,6 @@
+# bash-qhelp command definitions: groupadd (passwd)
+# Format: <context><TAB><token><TAB><description>
+
+groupadd	-g	Specify numeric group ID (GID)
+groupadd	-r	Create a system group
+groupadd	-f	Exit successfully if group already exists

@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: less (less)
+# Format: <context><TAB><token><TAB><description>
+
+less	-N	Display line numbers
+less	-S	Chop long lines instead of wrapping
+less	-i	Case-insensitive search
+less	-R	Render raw ANSI color codes
+less	-F	Quit if entire file fits one screen
+less	-X	Do not clear screen on exit

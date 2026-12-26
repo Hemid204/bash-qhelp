@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: cut (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+cut	-d	Specify field delimiter character
+cut	-f	Select only these fields
+cut	-c	Select only these characters
+cut	-b	Select only these bytes
+cut	--complement	Invert selected fields or characters
+cut	--output-delimiter	Use string as output delimiter

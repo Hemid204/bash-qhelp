@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: locate (plocate / mlocate)
+# Format: <context><TAB><token><TAB><description>
+
+locate	-i	Ignore case distinctions
+locate	-c	Print only count of matching entries
+locate	-l	Limit output to N entries
+locate	-b	Match only against base filename
+locate	-e	Print only entries that still exist
+locate	-r	Interpret pattern as basic regex

@@ -1,0 +1,10 @@
+# bash-qhelp command definitions: chage (passwd)
+# Format: <context><TAB><token><TAB><description>
+
+chage	-l	List account aging information
+chage	-d	Set date of last password change
+chage	-E	Set account expiration date
+chage	-m	Minimum days between password changes
+chage	-M	Maximum days password remains valid
+chage	-W	Warning days before password expires
+chage	-I	Inactive days after password expires

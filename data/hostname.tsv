@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: hostname (hostname)
+# Format: <context><TAB><token><TAB><description>
+
+hostname	-i	Display host IP address(es)
+hostname	-I	Display all network IP addresses
+hostname	-f	Display fully qualified domain name
+hostname	-s	Display short hostname
+hostname	-d	Display DNS domain name
+hostname	<cr>	

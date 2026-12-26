@@ -1,0 +1,7 @@
+# bash-qhelp command definitions: tr (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+tr	-d	Delete characters in SET1
+tr	-s	Squeeze repeated characters to one
+tr	-c	Complement (invert) SET1
+tr	-t	Truncate SET1 to length of SET2

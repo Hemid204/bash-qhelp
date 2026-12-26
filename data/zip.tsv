@@ -1,0 +1,11 @@
+# bash-qhelp command definitions: zip (Info-ZIP)
+# Format: <context><TAB><token><TAB><description>
+
+zip	-r	Recurse into directories
+zip	-e	Encrypt archive with password
+zip	-q	Quiet operation
+zip	-v	Verbose operation
+zip	-x	Exclude matching file patterns
+zip	-d	Delete entries from existing zip
+zip	-u	Update changed entries only
+zip	-9	Maximum compression

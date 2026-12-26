@@ -1,0 +1,7 @@
+# bash-qhelp command definitions: whatis (man-db)
+# Format: <context><TAB><token><TAB><description>
+
+whatis	-r	Interpret names as regular expressions
+whatis	-w	Allow shell wildcard matching
+whatis	-s	Search only given manual sections
+whatis	-l	Do not trim output to terminal width

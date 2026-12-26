@@ -1,0 +1,8 @@
+# bash-qhelp command definitions: lsusb (usbutils)
+# Format: <context><TAB><token><TAB><description>
+
+lsusb	-t	Display USB hierarchy as a tree
+lsusb	-v	Show verbose device descriptors
+lsusb	-s	Filter by bus:devnum
+lsusb	-d	Filter by vendor:product ID
+lsusb	<cr>	

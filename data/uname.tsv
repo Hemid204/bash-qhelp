@@ -1,0 +1,11 @@
+# bash-qhelp command definitions: uname (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+uname	-a	Print all system information
+uname	-s	Print kernel name
+uname	-n	Print network node hostname
+uname	-r	Print kernel release
+uname	-v	Print kernel version
+uname	-m	Print machine hardware name
+uname	-o	Print operating system name
+uname	<cr>	

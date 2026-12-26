@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: apropos (man-db)
+# Format: <context><TAB><token><TAB><description>
+
+apropos	-r	Interpret keywords as regular expressions
+apropos	-w	Allow shell wildcard matching
+apropos	-e	Match exact keyword
+apropos	-a	Display items matching all keywords
+apropos	-s	Search only given manual sections
+apropos	-l	Do not trim output to terminal width

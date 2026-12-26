@@ -1,0 +1,11 @@
+# bash-qhelp command definitions: sudo (sudo)
+# Format: <context><TAB><token><TAB><description>
+
+sudo	-u	Run command as specified user
+sudo	-i	Start a login shell as target user
+sudo	-s	Start a shell as target user
+sudo	-l	List allowed sudo commands
+sudo	-v	Refresh cached credentials timestamp
+sudo	-k	Invalidate cached credentials
+sudo	-e	Edit files safely (same as sudoedit)
+sudo	-b	Run command in the background

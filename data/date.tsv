@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: date (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+date	-u	Print or set UTC time
+date	-d	Display time described by string
+date	-r	Display last modification time of file
+date	-I	Output ISO 8601 date format
+date	-R	Output RFC 5322 date format
+date	<cr>	

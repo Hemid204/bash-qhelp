@@ -1,0 +1,12 @@
+# bash-qhelp command definitions: gzip (GNU gzip)
+# Format: <context><TAB><token><TAB><description>
+
+gzip	-d	Decompress (same as gunzip)
+gzip	-k	Keep original input file
+gzip	-v	Verbose output with compression ratio
+gzip	-c	Write output to stdout
+gzip	-r	Operate recursively on directories
+gzip	-l	List compressed file info
+gzip	-t	Test compressed file integrity
+gzip	-9	Best compression ratio (slower)
+gzip	-1	Fastest compression (larger)

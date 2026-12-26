@@ -1,0 +1,12 @@
+# bash-qhelp command definitions: ping (iputils)
+# Format: <context><TAB><token><TAB><description>
+
+ping	-c	Stop after sending N packets
+ping	-i	Wait interval seconds between packets
+ping	-s	Packet payload size in bytes
+ping	-t	Set IP Time To Live (TTL)
+ping	-W	Timeout waiting for each reply (sec)
+ping	-4	Force IPv4
+ping	-6	Force IPv6
+ping	-q	Quiet; print summary only
+ping	-I	Source interface or IP address

@@ -1,0 +1,8 @@
+# bash-qhelp command definitions: wc (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+wc	-l	Print newline (line) count
+wc	-w	Print word count
+wc	-c	Print byte count
+wc	-m	Print character count
+wc	-L	Print length of longest line

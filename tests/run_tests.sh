@@ -72,10 +72,10 @@ for f in "$DATA_DIR"/*.tsv; do
     ((bad_file == 0)) && pass
 done
 
-if ((tsv_count >= 16)); then
+if ((tsv_count >= 71)); then
     pass
 else
-    fail "expected at least 16 .tsv files, found $tsv_count"
+    fail "expected at least 71 .tsv files, found $tsv_count"
 fi
 
 # 3. Functional tests using a clean interactive-free harness (override bind).
@@ -182,6 +182,42 @@ assert_contains "ssh -o ? shows StrictHostKeyChecking=no" "$out" "  StrictHostKe
 out="$(run_help 'git log ')"
 assert_contains "git log ? shows --oneline" "$out" "  --oneline "
 assert_contains "git log ? shows <cr>" "$out" "  <cr>"
+
+out="$(run_help 'useradd ')"
+assert_contains "useradd ? shows -m" "$out" "  -m "
+assert_contains "useradd ? shows -s" "$out" "  -s "
+
+out="$(run_help 'chage ')"
+assert_contains "chage ? shows -l" "$out" "  -l "
+
+out="$(run_help 'man ')"
+assert_contains "man ? shows -k" "$out" "  -k "
+assert_contains "man ? shows 1" "$out" "  1 "
+
+out="$(run_help 'free ')"
+assert_contains "free ? shows -h" "$out" "  -h "
+
+out="$(run_help 'du ')"
+assert_contains "du ? shows -h" "$out" "  -h "
+assert_contains "du ? shows -s" "$out" "  -s "
+
+out="$(run_help 'lshw -C ')"
+assert_contains "lshw -C ? shows network" "$out" "  network "
+
+out="$(run_help 'nl -b ')"
+assert_contains "nl -b ? shows a" "$out" "  a "
+
+out="$(run_help 'gzip ')"
+assert_contains "gzip ? shows -d" "$out" "  -d "
+
+out="$(run_help 'ping ')"
+assert_contains "ping ? shows -c" "$out" "  -c "
+
+out="$(run_help 'dig ')"
+assert_contains "dig ? shows +short" "$out" "  +short "
+
+out="$(run_help 'ps ')"
+assert_contains "ps ? shows aux" "$out" "  aux "
 
 # Chained command & mid-line cursor
 out="$(run_help 'echo hi && ip r')"

@@ -1,0 +1,6 @@
+# bash-qhelp command definitions: mkdir (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+mkdir	-p	Create parent directories as needed
+mkdir	-v	Print a message for each created dir
+mkdir	-m	Set file mode (permissions)

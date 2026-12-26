@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: cat (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+cat	-n	Number all output lines
+cat	-b	Number non-blank output lines
+cat	-s	Squeeze repeated empty lines
+cat	-A	Show all non-printing chars, tabs, ends
+cat	-E	Display $ at end of each line
+cat	-T	Display TAB characters as ^I

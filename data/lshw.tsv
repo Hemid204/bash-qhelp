@@ -1,0 +1,16 @@
+# bash-qhelp command definitions: lshw (lshw)
+# Format: <context><TAB><token><TAB><description>
+
+lshw	-short	Show brief hardware summary
+lshw	-class	Filter by hardware class
+lshw	-C	Filter by hardware class (short)
+lshw	-json	Output hardware info as JSON
+lshw	-html	Output hardware info as HTML
+lshw	-sanitize	Remove sensitive info (serials, IPs)
+lshw	<cr>	
+
+lshw -C	cpu	Processor information
+lshw -C	memory	RAM and firmware memory
+lshw -C	network	Network interfaces
+lshw -C	disk	Storage devices
+lshw -C	display	Graphics adapters

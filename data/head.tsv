@@ -1,0 +1,7 @@
+# bash-qhelp command definitions: head (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+head	-n	Print first N lines (default 10)
+head	-c	Print first N bytes
+head	-q	Never print file name headers
+head	-v	Always print file name headers

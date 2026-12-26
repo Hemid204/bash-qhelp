@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: history (Bash builtin)
+# Format: <context><TAB><token><TAB><description>
+
+history	-c	Clear history list
+history	-d	Delete history entry at offset
+history	-a	Append new lines to history file
+history	-r	Read history file into current session
+history	-w	Write current history to history file
+history	<cr>	

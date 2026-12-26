@@ -1,0 +1,8 @@
+# bash-qhelp command definitions: touch (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+touch	-c	Do not create any new files
+touch	-a	Change only access time
+touch	-m	Change only modification time
+touch	-d	Use specified date/time string
+touch	-r	Use reference file timestamps

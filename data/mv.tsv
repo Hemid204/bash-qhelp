@@ -1,0 +1,8 @@
+# bash-qhelp command definitions: mv (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+mv	-i	Prompt before overwriting
+mv	-f	Do not prompt before overwriting
+mv	-n	Do not overwrite existing files
+mv	-u	Move only when source is newer
+mv	-v	Explain what is being moved

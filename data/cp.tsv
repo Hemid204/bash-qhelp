@@ -1,0 +1,10 @@
+# bash-qhelp command definitions: cp (GNU coreutils)
+# Format: <context><TAB><token><TAB><description>
+
+cp	-r	Copy directories recursively
+cp	-a	Archive mode (preserve attributes)
+cp	-i	Prompt before overwriting
+cp	-n	Do not overwrite existing files
+cp	-u	Copy only when source is newer
+cp	-v	Explain what is being copied
+cp	-p	Preserve mode, ownership, timestamps

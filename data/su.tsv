@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: su (util-linux)
+# Format: <context><TAB><token><TAB><description>
+
+su	-	Start a full login shell
+su	-l	Start a full login shell (same as -)
+su	-c	Run a single command string
+su	-s	Specify shell to execute
+su	-m	Preserve current environment
+su	<cr>	

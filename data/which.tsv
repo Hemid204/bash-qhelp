@@ -1,0 +1,4 @@
+# bash-qhelp command definitions: which (debianutils)
+# Format: <context><TAB><token><TAB><description>
+
+which	-a	Print all matching executables in PATH

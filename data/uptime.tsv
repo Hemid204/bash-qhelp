@@ -1,0 +1,6 @@
+# bash-qhelp command definitions: uptime (procps)
+# Format: <context><TAB><token><TAB><description>
+
+uptime	-p	Show uptime in human-readable format
+uptime	-s	Show system boot timestamp
+uptime	<cr>	
