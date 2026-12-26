@@ -1,0 +1,6 @@
+bash-qhelp (0.1.0) unstable; urgency=medium
+
+  * Initial Debian package release with MVP help data for ip, ss, systemctl,
+    journalctl, apt, ls, df, and grep.
+
+ -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 15:02:00 +0400

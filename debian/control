@@ -1,0 +1,20 @@
+Source: bash-qhelp
+Section: utils
+Priority: optional
+Maintainer: Hemid204 <Hemid204@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/Hemid204/bash-qhelp
+Rules-Requires-Root: no
+
+Package: bash-qhelp
+Architecture: all
+Depends: ${misc:Depends}, bash (>= 5.0)
+Description: Cisco IOS '?' style context-sensitive help plugin for Bash
+ bash-qhelp binds '?' in interactive Bash sessions so pressing '?' shows
+ matching subcommands, options, short descriptions, and <cr> without
+ pressing Enter or losing the current command line.
+ .
+ It has zero heavy runtime dependencies and preserves literal '?' inside
+ quotes, escapes, URLs, paths, and globs. Toggle anytime with
+ bash-qhelp-off and bash-qhelp-on.

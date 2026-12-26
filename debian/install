@@ -1,0 +1,3 @@
+src/bash-qhelp.sh usr/share/bash-qhelp/src
+data/*.tsv usr/share/bash-qhelp/data
+debian/profile/bash-qhelp.sh etc/profile.d
