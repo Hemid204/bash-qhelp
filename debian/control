@@ -3,7 +3,7 @@ Section: utils
 Priority: optional
 Maintainer: Hemid204 <Hemid204@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13)
-Standards-Version: 4.7.0
+Standards-Version: 4.7.2
 Homepage: https://github.com/Hemid204/bash-qhelp
 Rules-Requires-Root: no
 

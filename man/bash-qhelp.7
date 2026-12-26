@@ -1,0 +1,85 @@
+.TH BASH\-QHELP 7 "December 2026" "bash\-qhelp 0.1.2" "Miscellaneous Information Manual"
+.SH NAME
+bash\-qhelp \- Cisco IOS \(aq?\(aq style context\-sensitive help plugin for Bash
+.SH DESCRIPTION
+.B bash\-qhelp
+is a lightweight Bash plugin that binds the
+.B ?
+key inside interactive Bash sessions.
+Pressing
+.B ?
+while typing a command displays matching subcommands, options, short
+descriptions, and
+.B <cr>
+when the command is ready to run, without pressing Enter or losing the
+current command line.
+.PP
+Literal
+.B ?
+characters are preserved inside single quotes, double quotes, backslash
+escapes, URLs, paths, globs, and non\-matching words.
+A leading
+.B sudo
+is handled transparently.
+.SH COMMANDS
+The plugin provides two shell functions to toggle the key binding in the
+current session:
+.TP
+.B bash\-qhelp\-on
+Enable the
+.B ?
+help binding.
+.TP
+.B bash\-qhelp\-off
+Restore the default literal
+.B ?
+behavior.
+.SH SUPPORTED COMMAND DEFINITIONS
+.BR ip ,
+.BR ss ,
+.BR systemctl ,
+.BR journalctl ,
+.BR apt ,
+.BR ls ,
+.BR df ,
+.BR grep .
+.PP
+Pressing
+.B ?
+on an empty prompt lists all installed command definitions.
+.SH ACTIVATION
+On Debian systems,
+.I /etc/profile.d/bash\-qhelp.sh
+enables
+.B bash\-qhelp
+automatically for interactive login Bash shells.
+For non\-login interactive shells (such as desktop terminal tabs), add the
+following line to
+.IR ~/.bashrc :
+.PP
+.RS
+.EX
+[ \-r /usr/share/bash\-qhelp/src/bash\-qhelp.sh ] && . /usr/share/bash\-qhelp/src/bash\-qhelp.sh
+.EE
+.RE
+.SH ENVIRONMENT
+.TP
+.B BASH_QHELP_DATA_DIR
+Overrides the directory searched for
+.I *.tsv
+command definition files (default:
+.IR /usr/share/bash\-qhelp/data ).
+.SH FILES
+.TP
+.I /usr/share/bash\-qhelp/src/bash\-qhelp.sh
+Main plugin script.
+.TP
+.I /usr/share/bash\-qhelp/data/*.tsv
+Tab\-separated command help definitions.
+.TP
+.I /etc/profile.d/bash\-qhelp.sh
+Login shell activation snippet.
+.SH SEE ALSO
+.BR bash (1)
+.SH AUTHOR
+Hemid204 <Hemid204@users.noreply.github.com>

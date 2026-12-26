@@ -1,3 +1,10 @@
+bash-qhelp (0.1.2) unstable; urgency=medium
+
+  * Update Standards-Version to 4.7.2.
+  * Add bash-qhelp(7) manual page.
+
+ -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 16:38:00 +0400
+
 bash-qhelp (0.1.1) unstable; urgency=medium
 
   * Add APT repository installation instructions to README.md.
