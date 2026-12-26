@@ -1,0 +1,141 @@
+name: Build & Publish APT Repository
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-apt-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build and APT repository tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev debhelper apt-utils gnupg
+
+      - name: Build .deb package (runs tests via debian/rules)
+        run: |
+          dpkg-buildpackage -us -uc -b
+          ls -la ../*.deb
+
+      - name: Import GPG signing key
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        run: |
+          if [ -z "$APT_GPG_PRIVATE_KEY" ]; then
+            echo "::error::Missing repository secret APT_GPG_PRIVATE_KEY"
+            exit 1
+          fi
+          GNUPGHOME="$(mktemp -d)"
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          chmod 700 "$GNUPGHOME"
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          KEY_ID="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ { print $10; exit }')"
+          if [ -z "$KEY_ID" ]; then
+            echo "::error::Could not determine GPG secret key fingerprint"
+            exit 1
+          fi
+          echo "APT_GPG_KEY_ID=$KEY_ID" >> "$GITHUB_ENV"
+
+      - name: Generate signed APT repository
+        env:
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        run: |
+          SITE="site"
+          mkdir -p "$SITE/pool/main"
+          cp ../*.deb "$SITE/pool/main/"
+
+          # Export public keyring in binary OpenPGP format for apt signed-by.
+          gpg --batch --yes --export "$APT_GPG_KEY_ID" > "$SITE/bash-qhelp.gpg"
+          gpg --batch --yes --armor --export "$APT_GPG_KEY_ID" > "$SITE/bash-qhelp.asc"
+
+          # Generate Packages indexes for amd64, arm64, and all so apt has no warnings.
+          (
+            cd "$SITE"
+            for arch in amd64 arm64 all; do
+              mkdir -p "dists/stable/main/binary-${arch}"
+              dpkg-scanpackages --multiversion pool/main > "dists/stable/main/binary-${arch}/Packages"
+              gzip -9c "dists/stable/main/binary-${arch}/Packages" > "dists/stable/main/binary-${arch}/Packages.gz"
+            done
+          )
+
+          # Generate Release metadata outside dists/stable so it does not hash itself.
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin="Hemid204 bash-qhelp" \
+            -o APT::FTPArchive::Release::Label="bash-qhelp" \
+            -o APT::FTPArchive::Release::Suite="stable" \
+            -o APT::FTPArchive::Release::Codename="stable" \
+            -o APT::FTPArchive::Release::Architectures="amd64 arm64 all" \
+            -o APT::FTPArchive::Release::Components="main" \
+            -o APT::FTPArchive::Release::Description="APT repository for bash-qhelp" \
+            release "$SITE/dists/stable" > Release.tmp
+          mv Release.tmp "$SITE/dists/stable/Release"
+
+          # Sign Release -> Release.gpg and InRelease.
+          GPG_SIGN_OPTS=(--batch --yes --digest-algo SHA256 -u "$APT_GPG_KEY_ID")
+          if [ -n "$APT_GPG_PASSPHRASE" ]; then
+            PASS_FILE="$(mktemp)"
+            trap 'rm -f "$PASS_FILE"' EXIT
+            printf '%s' "$APT_GPG_PASSPHRASE" > "$PASS_FILE"
+            GPG_SIGN_OPTS+=(--pinentry-mode loopback --passphrase-file "$PASS_FILE")
+          fi
+          gpg "${GPG_SIGN_OPTS[@]}" -abs -o "$SITE/dists/stable/Release.gpg" "$SITE/dists/stable/Release"
+          gpg "${GPG_SIGN_OPTS[@]}" --clearsign -o "$SITE/dists/stable/InRelease" "$SITE/dists/stable/Release"
+
+          # Simple landing page with install commands.
+          cat > "$SITE/index.html" <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>bash-qhelp APT Repository</title>
+            <style>
+              body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+              pre { background: #1e1e1e; color: #eaeaea; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+            </style>
+          </head>
+          <body>
+            <h1>bash-qhelp APT Repository</h1>
+            <p>Install and update <code>bash-qhelp</code> on Debian with <code>apt</code>:</p>
+            <pre>curl -fsSL https://hemid204.github.io/bash-qhelp/bash-qhelp.gpg | sudo tee /etc/apt/keyrings/bash-qhelp.gpg &gt;/dev/null
+          echo "deb [signed-by=/etc/apt/keyrings/bash-qhelp.gpg] https://hemid204.github.io/bash-qhelp stable main" | sudo tee /etc/apt/sources.list.d/bash-qhelp.list
+          sudo apt update
+          sudo apt install bash-qhelp</pre>
+            <p>Updates arrive via <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.</p>
+          </body>
+          </html>
+          EOF
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build-apt-repo
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
