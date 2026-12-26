@@ -72,10 +72,10 @@ for f in "$DATA_DIR"/*.tsv; do
     ((bad_file == 0)) && pass
 done
 
-if ((tsv_count == 8)); then
+if ((tsv_count >= 16)); then
     pass
 else
-    fail "expected 8 MVP .tsv files, found $tsv_count"
+    fail "expected at least 16 .tsv files, found $tsv_count"
 fi
 
 # 3. Functional tests using a clean interactive-free harness (override bind).
@@ -96,7 +96,7 @@ run_help() {
 
 # Command list & prefix matching
 out="$(run_help '')"
-for cmd in ip ss systemctl journalctl apt ls df grep; do
+for cmd in ip ss systemctl journalctl apt ls df grep usermod getent passwd gpasswd find tar ssh git; do
     assert_contains "empty line lists $cmd" "$out" "  $cmd "
 done
 
@@ -148,6 +148,40 @@ assert_contains "df ? shows <cr>" "$out" "  <cr>"
 out="$(run_help 'grep ')"
 assert_contains "grep ? shows -i" "$out" "  -i "
 assert_contains "grep ? shows -r" "$out" "  -r "
+
+out="$(run_help 'usermod ')"
+assert_contains "usermod ? shows -a" "$out" "  -a "
+assert_contains "usermod ? shows -G" "$out" "  -G "
+
+out="$(run_help 'usermod -s ')"
+assert_contains "usermod -s ? shows /bin/bash" "$out" "  /bin/bash "
+
+out="$(run_help 'getent ')"
+assert_contains "getent ? shows passwd" "$out" "  passwd "
+assert_contains "getent ? shows group" "$out" "  group "
+
+out="$(run_help 'passwd ')"
+assert_contains "passwd ? shows -S" "$out" "  -S "
+assert_contains "passwd ? shows <cr>" "$out" "  <cr>"
+
+out="$(run_help 'gpasswd ')"
+assert_contains "gpasswd ? shows -a" "$out" "  -a "
+assert_contains "gpasswd ? shows -d" "$out" "  -d "
+
+out="$(run_help 'find -type ')"
+assert_contains "find -type ? shows f" "$out" "  f "
+assert_contains "find -type ? shows d" "$out" "  d "
+
+out="$(run_help 'tar ')"
+assert_contains "tar ? shows -x" "$out" "  -x "
+assert_contains "tar ? shows -z" "$out" "  -z "
+
+out="$(run_help 'ssh -o ')"
+assert_contains "ssh -o ? shows StrictHostKeyChecking=no" "$out" "  StrictHostKeyChecking=no "
+
+out="$(run_help 'git log ')"
+assert_contains "git log ? shows --oneline" "$out" "  --oneline "
+assert_contains "git log ? shows <cr>" "$out" "  <cr>"
 
 # Chained command & mid-line cursor
 out="$(run_help 'echo hi && ip r')"

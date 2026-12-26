@@ -33,8 +33,14 @@ source bash-qhelp/src/bash-qhelp.sh
 ```
 Toggle anytime with `bash-qhelp-off` and `bash-qhelp-on`.
 
-## Included MVP Commands
-`ip`, `ss`, `systemctl`, `journalctl`, `apt`, `ls`, `df`, `grep` (also works after `sudo`).
+## Included Commands (16)
+- **Networking:** `ip`, `ss`, `ssh`
+- **System & Services:** `systemctl`, `journalctl`, `apt`
+- **Users & Groups:** `usermod`, `getent`, `passwd`, `gpasswd`
+- **Files & Text:** `ls`, `df`, `grep`, `find`, `tar`
+- **Version Control:** `git`
+
+Prefixing any supported command with `sudo` works automatically.
 
 ## Project Layout
 - `src/` — Bash plugin source files

@@ -1,0 +1,27 @@
+# bash-qhelp command definitions: find (GNU findutils)
+# Format: <context><TAB><token><TAB><description>
+
+find	-name	Match filename pattern (case-sensitive)
+find	-iname	Match filename pattern (case-insensitive)
+find	-type	Match entry by file type
+find	-size	Match file size (e.g. +10M, -1G)
+find	-mtime	Match modification time in days
+find	-mmin	Match modification time in minutes
+find	-maxdepth	Limit directory descent depth
+find	-mindepth	Skip entries above depth
+find	-perm	Match file permission bits
+find	-user	Match file owner username
+find	-group	Match file group name
+find	-empty	Match empty files or directories
+find	-exec	Execute command on each match
+find	-delete	Delete matched entries
+find	-print	Print full path (default)
+find	<cr>	
+
+find -type	f	Regular file
+find -type	d	Directory
+find -type	l	Symbolic link
+find -type	s	Socket
+find -type	p	Named pipe (FIFO)
+find -type	b	Block device
+find -type	c	Character device

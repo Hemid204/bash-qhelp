@@ -1,0 +1,23 @@
+# bash-qhelp command definitions: ssh (OpenSSH)
+# Format: <context><TAB><token><TAB><description>
+
+ssh	-p	Connect to remote port
+ssh	-i	Identity (private key) file
+ssh	-l	Remote login username
+ssh	-L	Local port forwarding
+ssh	-R	Remote port forwarding
+ssh	-D	Dynamic SOCKS proxy port
+ssh	-J	Jump host (ProxyJump)
+ssh	-N	Do not execute a remote command
+ssh	-f	Go to background before command
+ssh	-v	Verbose debugging output
+ssh	-X	Enable X11 forwarding
+ssh	-A	Enable SSH agent forwarding
+ssh	-o	Set ssh_config option
+ssh	-F	Specify alternative config file
+
+ssh -o	StrictHostKeyChecking=no	Skip host key confirmation prompt
+ssh -o	UserKnownHostsFile=/dev/null	Do not record host key
+ssh -o	PasswordAuthentication=no	Use key-based authentication only
+ssh -o	IdentitiesOnly=yes	Offer only explicitly specified keys
+ssh -o	ConnectTimeout=5	Connection timeout in seconds

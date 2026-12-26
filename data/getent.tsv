@@ -1,0 +1,19 @@
+# bash-qhelp command definitions: getent (glibc)
+# Format: <context><TAB><token><TAB><description>
+
+getent	passwd	User account database (/etc/passwd)
+getent	group	Group database (/etc/group)
+getent	shadow	Shadow password database (/etc/shadow)
+getent	gshadow	Shadow group database (/etc/gshadow)
+getent	hosts	Hostname resolution database
+getent	services	Network service names and ports
+getent	networks	Network names database
+getent	protocols	IP protocol names database
+getent	aliases	Mail aliases database
+getent	ethers	Ethernet address database
+getent	netgroup	Network group database
+getent	ahosts	All resolved host addresses
+getent	ahostsv4	Resolved IPv4 host addresses
+getent	ahostsv6	Resolved IPv6 host addresses
+getent	-s	Specify NSS service configuration
+getent	-i	Disable IDN encoding

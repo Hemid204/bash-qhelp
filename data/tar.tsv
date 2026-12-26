@@ -1,0 +1,15 @@
+# bash-qhelp command definitions: tar (GNU tar)
+# Format: <context><TAB><token><TAB><description>
+
+tar	-c	Create a new archive
+tar	-x	Extract files from an archive
+tar	-t	List contents of an archive
+tar	-f	Specify archive file name
+tar	-v	Verbose; list processed files
+tar	-z	Filter archive through gzip
+tar	-j	Filter archive through bzip2
+tar	-J	Filter archive through xz
+tar	-C	Change to directory before processing
+tar	-p	Preserve file permissions
+tar	--exclude	Exclude files matching pattern
+tar	--strip-components	Strip leading path components

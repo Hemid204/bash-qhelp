@@ -1,0 +1,63 @@
+# bash-qhelp command definitions: git (Git)
+# Format: <context><TAB><token><TAB><description>
+
+git	status	Show working tree status
+git	add	Stage file contents for commit
+git	commit	Record changes to the repository
+git	push	Update remote refs and objects
+git	pull	Fetch and integrate remote changes
+git	fetch	Download objects and refs from remote
+git	clone	Clone a repository into a new directory
+git	branch	List, create, or delete branches
+git	checkout	Switch branches or restore files
+git	switch	Switch branches
+git	merge	Join development histories together
+git	rebase	Reapply commits on another base
+git	diff	Show changes between commits or tree
+git	log	Show commit logs
+git	stash	Stash dirty working directory changes
+git	reset	Reset current HEAD to a state
+git	restore	Restore working tree files
+git	tag	Create, list, or delete tags
+git	remote	Manage tracked remote repositories
+
+git status	-s	Show short format status
+git status	-b	Show branch and tracking info
+git status	<cr>	
+
+git commit	-m	Use given commit message
+git commit	-a	Stage all modified tracked files
+git commit	--amend	Replace the tip commit
+git commit	--no-edit	Keep existing commit message
+
+git push	-u	Set upstream tracking branch
+git push	--tags	Push all tags to remote
+git push	--force-with-lease	Safer force push check
+git push	<cr>	
+
+git pull	--rebase	Rebase local commits onto upstream
+git pull	--ff-only	Refuse non-fast-forward merges
+git pull	<cr>	
+
+git log	--oneline	One line per commit
+git log	--graph	Draw ASCII commit graph
+git log	--all	Show all refs
+git log	-n	Limit number of commits shown
+git log	<cr>	
+
+git branch	-a	List local and remote branches
+git branch	-d	Delete merged branch
+git branch	-D	Force delete branch
+git branch	-m	Rename branch
+git branch	<cr>	
+
+git stash	push	Save local modifications to stash
+git stash	pop	Apply and remove latest stash
+git stash	list	List saved stashes
+git stash	drop	Discard a saved stash
+git stash	<cr>	
+
+git remote	-v	Show remote URLs
+git remote	add	Add a new remote
+git remote	remove	Remove a remote
+git remote	<cr>	

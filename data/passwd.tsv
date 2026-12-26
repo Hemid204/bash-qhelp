@@ -1,0 +1,15 @@
+# bash-qhelp command definitions: passwd (shadow-utils / passwd)
+# Format: <context><TAB><token><TAB><description>
+
+passwd	-l	Lock account password
+passwd	-u	Unlock account password
+passwd	-d	Delete password (passwordless account)
+passwd	-e	Expire password immediately
+passwd	-S	Display password status information
+passwd	-a	Show status for all accounts (with -S)
+passwd	-n	Minimum days between password changes
+passwd	-x	Maximum days before password change
+passwd	-w	Warning days before password expires
+passwd	-i	Inactive days after password expires
+passwd	-k	Change password only if expired
+passwd	<cr>	

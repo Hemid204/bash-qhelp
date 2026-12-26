@@ -1,0 +1,9 @@
+# bash-qhelp command definitions: gpasswd (shadow-utils / passwd)
+# Format: <context><TAB><token><TAB><description>
+
+gpasswd	-a	Add user to group
+gpasswd	-d	Remove user from group
+gpasswd	-r	Remove group password
+gpasswd	-R	Restrict access to group members
+gpasswd	-A	Set list of group administrators
+gpasswd	-M	Set list of group members

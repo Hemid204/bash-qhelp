@@ -1,3 +1,11 @@
+bash-qhelp (0.2.0) unstable; urgency=medium
+
+  * Expand command definitions from 8 to 16 commands:
+    add usermod, getent, passwd, gpasswd, find, tar, ssh, and git.
+  * Update tests, README, and bash-qhelp(7) man page accordingly.
+
+ -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 16:50:00 +0400
+
 bash-qhelp (0.1.2) unstable; urgency=medium
 
   * Update Standards-Version to 4.7.2.

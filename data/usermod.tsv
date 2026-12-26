@@ -1,0 +1,20 @@
+# bash-qhelp command definitions: usermod (shadow-utils / passwd)
+# Format: <context><TAB><token><TAB><description>
+
+usermod	-a	Append user to supplementary groups (use with -G)
+usermod	-G	Set list of supplementary groups
+usermod	-g	Set primary login group
+usermod	-l	Change login username
+usermod	-d	Set new home directory
+usermod	-m	Move home directory contents (use with -d)
+usermod	-s	Set login shell
+usermod	-c	Set comment (GECOS) field
+usermod	-L	Lock user password
+usermod	-U	Unlock user password
+usermod	-e	Set account expiration date (YYYY-MM-DD)
+usermod	-u	Change numeric user ID (UID)
+
+usermod -s	/bin/bash	Standard interactive Bash shell
+usermod -s	/bin/sh	POSIX system shell
+usermod -s	/usr/sbin/nologin	Disable interactive login
+usermod -s	/bin/false	Exit immediately on login
