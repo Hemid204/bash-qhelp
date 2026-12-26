@@ -1,43 +1,5 @@
 bash-qhelp (0.3.0-1) unstable; urgency=medium
 
   * Initial release for Debian. (Closes: #1159219)
-  * Switch source format to 3.0 (quilt) and add debian/watch.
 
  -- Həmid Həsənli <hamidhasanlih@gmail.com>  Sat, 26 Dec 2026 17:15:00 +0400
-
-bash-qhelp (0.3.0) unstable; urgency=medium
-
-  * Expand command definitions from 16 to 71 commands covering GNU/Linux
-    core administration, help/lookup, system info, hardware, text processing,
-    file management, archives, shell/environment, users/groups, and networking.
-  * Update tests, README, and bash-qhelp(7) man page accordingly.
-
- -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 17:00:00 +0400
-
-bash-qhelp (0.2.0) unstable; urgency=medium
-
-  * Expand command definitions from 8 to 16 commands:
-    add usermod, getent, passwd, gpasswd, find, tar, ssh, and git.
-  * Update tests, README, and bash-qhelp(7) man page accordingly.
-
- -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 16:50:00 +0400
-
-bash-qhelp (0.1.2) unstable; urgency=medium
-
-  * Update Standards-Version to 4.7.2.
-  * Add bash-qhelp(7) manual page.
-
- -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 16:38:00 +0400
-
-bash-qhelp (0.1.1) unstable; urgency=medium
-
-  * Add APT repository installation instructions to README.md.
-
- -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 16:25:00 +0400
-
-bash-qhelp (0.1.0) unstable; urgency=medium
-
-  * Initial Debian package release with MVP help data for ip, ss, systemctl,
-    journalctl, apt, ls, df, and grep.
-
- -- Hemid204 <Hemid204@users.noreply.github.com>  Sat, 26 Dec 2026 15:02:00 +0400
