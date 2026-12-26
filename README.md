@@ -46,6 +46,11 @@ Toggle anytime with `bash-qhelp-off` and `bash-qhelp-on`.
 
 Prefixing any supported command with `sudo` works automatically.
 
+## Roadmap
+- Expand command definitions from 71 core commands to the full set of common GNU/Linux commands
+- Improve context-sensitive `?` help after combined/chained `-` option flags and option arguments
+- Submit `bash-qhelp` to the official Debian archive via `mentors.debian.net`
+
 ## Project Layout
 - `src/` — Bash plugin source files
 - `data/` — Command help definitions and compiled lookup data
