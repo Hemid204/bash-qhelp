@@ -1,10 +1,10 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: bash-qhelp
-Upstream-Contact: Hemid204 <Hemid204@users.noreply.github.com>
+Upstream-Contact: Həmid Həsənli <hamidhasanlih@gmail.com>
 Source: https://github.com/Hemid204/bash-qhelp
 
 Files: *
-Copyright: 2026 Hemid204
+Copyright: 2026 Həmid Həsənli <hamidhasanlih@gmail.com>
 License: GPL-3+
 
 License: GPL-3+

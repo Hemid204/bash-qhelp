@@ -1,3 +1,10 @@
+bash-qhelp (0.3.0-1) unstable; urgency=medium
+
+  * Initial release for Debian. (Closes: #1159219)
+  * Switch source format to 3.0 (quilt) and add debian/watch.
+
+ -- Həmid Həsənli <hamidhasanlih@gmail.com>  Sat, 26 Dec 2026 17:15:00 +0400
+
 bash-qhelp (0.3.0) unstable; urgency=medium
 
   * Expand command definitions from 16 to 71 commands covering GNU/Linux

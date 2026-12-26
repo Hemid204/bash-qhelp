@@ -1,10 +1,12 @@
 Source: bash-qhelp
 Section: utils
 Priority: optional
-Maintainer: Hemid204 <Hemid204@users.noreply.github.com>
+Maintainer: Həmid Həsənli <hamidhasanlih@gmail.com>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.7.2
 Homepage: https://github.com/Hemid204/bash-qhelp
+Vcs-Git: https://github.com/Hemid204/bash-qhelp.git
+Vcs-Browser: https://github.com/Hemid204/bash-qhelp
 Rules-Requires-Root: no
 
 Package: bash-qhelp
