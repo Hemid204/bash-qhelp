@@ -2,7 +2,8 @@
 # Copyright (C) 2026 Hemid204
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Only activate inside interactive Bash shells.
+# Only activate inside interactive Bash shells (POSIX test so Zsh/sh exit cleanly).
+[ -n "${BASH_VERSION:-}" ] || return 0
 [[ $- == *i* ]] || return 0
 
 # Avoid re-enabling if sourced more than once (e.g. profile.d + ~/.bashrc).
@@ -272,10 +273,15 @@ _bash_qhelp_handle() {
                         fi
                         if ((ti + 1 < tlen)) && [[ "${context_str:ti+1:1}" == '&' ]]; then
                             op+="&"; ((ti++))
+                            local fd_digits=0
                             while ((ti + 1 < tlen)) && [[ "${context_str:ti+1:1}" == [0-9-] ]]; do
-                                op+="${context_str:ti+1:1}"; ((ti++))
+                                op+="${context_str:ti+1:1}"; ((ti++)); fd_digits=1
                             done
-                            raw_words+=("$op"); raw_kind+=("fd")
+                            if ((fd_digits)); then
+                                raw_words+=("$op"); raw_kind+=("fd")
+                            else
+                                raw_words+=("$op"); raw_kind+=("op")
+                            fi
                         else
                             raw_words+=("$op"); raw_kind+=("op")
                         fi

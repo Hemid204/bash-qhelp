@@ -171,6 +171,12 @@ out="$(run_help 'apt list ')"
 assert_contains "apt list ? shows --installed" "$out" "  --installed "
 assert_contains "apt list ? shows <cr>" "$out" "  <cr>"
 
+out="$(run_help 'apt update ')"
+assert_contains "apt update ? shows <cr>" "$out" "  <cr>"
+
+out="$(run_help 'apt clean ')"
+assert_contains "apt clean ? shows <cr>" "$out" "  <cr>"
+
 out="$(run_help 'ls -')"
 assert_contains "ls -? shows -l" "$out" "  -l "
 assert_contains "ls -? shows --color=auto" "$out" "  --color=auto "
@@ -298,6 +304,12 @@ assert_contains 'redirection > "my log" ? stays on ip route show' "$out" "  defa
 out="$(run_help 'ip route show>log ')"
 assert_contains 'unspaced redirection >log ? stays on ip route show' "$out" "  default "
 
+out="$(run_help 'ip route show 2>& 1 ')"
+assert_contains 'redirection 2>& 1 ? stays on ip route show' "$out" "  default "
+
+out="$(run_help 'ip route show >&log ')"
+assert_contains 'redirection >&log ? stays on ip route show' "$out" "  default "
+
 # Prove ../ traversal never reads a .tsv file outside BASH_QHELP_DATA_DIR.
 trav_root="$(mktemp -d)"
 mkdir -p "$trav_root/data"
@@ -385,6 +397,23 @@ real_bind_s="$(
     ' _ "$PLUGIN" 2>/dev/null
 )"
 assert_contains "real bind -s macro restored verbatim" "$real_bind_s" "MATCH_S=1"
+
+# Verify every data/*.tsv context starts with its filename command.
+ctx_mismatch=0
+for f in "$DATA_DIR"/*.tsv; do
+    [[ -f "$f" ]] || continue
+    expected_cmd="${f##*/}"
+    expected_cmd="${expected_cmd%.tsv}"
+    while IFS=$'\t' read -r ctx _tok _desc || [[ -n "$ctx" ]]; do
+        [[ -z "$ctx" || "$ctx" == \#* ]] && continue
+        first_word="${ctx%% *}"
+        if [[ "$first_word" != "$expected_cmd" ]]; then
+            fail "${f##*/}: context '$ctx' does not start with '$expected_cmd'"
+            ctx_mismatch=1
+        fi
+    done < "$f"
+done
+((ctx_mismatch == 0)) && pass
 
 printf 'Tests: %d passed, %d failed\n' "$PASS" "$FAIL"
 ((FAIL == 0))

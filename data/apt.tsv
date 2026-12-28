@@ -34,3 +34,13 @@ apt remove	--purge	Also remove configuration files
 apt autoremove	-y	Assume yes to prompts
 apt autoremove	--purge	Also remove configuration files
 apt autoremove	<cr>	
+
+apt update	<cr>	
+
+apt full-upgrade	-y	Assume yes to prompts
+apt full-upgrade	--dry-run	Simulate actions without changes
+apt full-upgrade	<cr>	
+
+apt clean	<cr>	
+
+apt edit-sources	<cr>	

@@ -1,3 +1,16 @@
+bash-qhelp (0.3.1-1) unstable; urgency=medium
+
+  * Fix sudo options, --, long flags, and quoted arguments.
+  * Handle nested subshells, backticks, and redirections cleanly.
+  * Guard against non-Bash shells (e.g. Zsh) and command path traversal.
+  * Auto-adjust column width, support '/' option lookup, and restore previous
+    bind -p, bind -s, and bind -x '?' bindings on bash-qhelp-off.
+  * Add missing <cr> entries for apt update, full-upgrade, clean, and
+    edit-sources; align manpage email and README wording.
+  * Expand test suite to 282 checks and verify tag/changelog match in CI.
+
+ -- Həmid Həsənli <hamidhasanlih@gmail.com>  Mon, 28 Dec 2026 16:50:00 +0400
+
 bash-qhelp (0.3.0-1) unstable; urgency=medium
 
   * Initial release for Debian. (Closes: #1159219)

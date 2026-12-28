@@ -7,7 +7,7 @@ Press `?` while typing a command—without pressing Enter or losing your line—
 > **Status:** Early development (MVP in progress).
 
 ## Goals
-- Zero heavy runtime dependencies (pure Bash + pre-compiled flat lookup data)
+- Zero heavy runtime dependencies (pure Bash + flat tab-separated lookup data)
 - Instant `?` response inside your existing terminal session
 - Safe handling of literal `?` characters (globs, quotes, URLs)
 - Packaged as a clean `.deb` for Debian
@@ -53,7 +53,7 @@ Prefixing any supported command with `sudo` works automatically.
 
 ## Project Layout
 - `src/` — Bash plugin source files
-- `data/` — Command help definitions and compiled lookup data
+- `data/` — Command help definitions (tab-separated `.tsv` files)
 - `debian/` — Debian packaging files
 - `tests/` — Test scripts
 - `.github/workflows/` — CI/CD build workflows
