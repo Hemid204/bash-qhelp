@@ -9,3 +9,4 @@ sudo	-v	Refresh cached credentials timestamp
 sudo	-k	Invalidate cached credentials
 sudo	-e	Edit files safely (same as sudoedit)
 sudo	-b	Run command in the background
+sudo	<command>	Run a command (e.g. sudo sy? to browse)

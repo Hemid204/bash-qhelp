@@ -120,11 +120,45 @@ assert_contains "ip route ? shows show" "$out" "  show "
 assert_contains "ip route ? shows <cr>" "$out" "  <cr>"
 
 out="$(run_help 'sudo ')"
-assert_contains "sudo ? lists systemctl" "$out" "  systemctl "
+assert_contains "sudo ? shows -u" "$out" "  -u "
+assert_contains "sudo ? shows -l" "$out" "  -l "
+assert_contains "sudo ? hints command browsing" "$out" "  <command> "
+
+out="$(run_help 'sudo -')"
+assert_contains "sudo -? shows -i" "$out" "  -i "
+
+out="$(run_help 'sudo sys')"
+assert_contains "sudo sys? lists systemctl" "$out" "  systemctl "
 
 out="$(run_help 'sudo systemctl ')"
 assert_contains "sudo systemctl ? shows status" "$out" "  status "
 assert_contains "sudo systemctl ? shows <cr>" "$out" "  <cr>"
+
+out="$(run_help 'sudo -u root systemctl ')"
+assert_contains "sudo -u root systemctl ? shows status" "$out" "  status "
+
+out="$(run_help 'sudo --user root ip r')"
+assert_contains "sudo --user root ip r? shows route" "$out" "  route "
+
+out="$(run_help 'sudo --user=root ip r')"
+assert_contains "sudo --user=root ip r? shows route" "$out" "  route "
+
+out="$(run_help 'sudo -p "my prompt" ip r')"
+assert_contains 'sudo -p "my prompt" ip r? shows route' "$out" "  route "
+
+out="$(run_help 'sudo -p "" ip r')"
+assert_contains 'sudo -p "" ip r? shows route' "$out" "  route "
+
+out="$(run_help 'sudo -p "> " ip r')"
+assert_contains 'sudo -p "> " ip r? shows route' "$out" "  route "
+assert_not_contains 'sudo -p "> " ip r? does not suggest rm' "$out" "  rm "
+
+out="$(run_help 'sudo -- ')"
+assert_contains "sudo -- ? lists commands" "$out" "  systemctl "
+assert_not_contains "sudo -- ? does not show sudo flags" "$out" "  -u "
+
+out="$(run_help 'sudo -u root ')"
+assert_contains "sudo -u root ? shows -i" "$out" "  -i "
 
 out="$(run_help 'ss state ')"
 assert_contains "ss state ? shows established" "$out" "  established "
@@ -156,6 +190,14 @@ assert_contains "usermod ? shows -G" "$out" "  -G "
 out="$(run_help 'usermod -s ')"
 assert_contains "usermod -s ? shows /bin/bash" "$out" "  /bin/bash "
 
+out="$(run_help 'usermod -s /')"
+assert_contains "usermod -s /? shows /bin/bash" "$out" "  /bin/bash "
+assert_contains "usermod -s /? shows /usr/sbin/nologin" "$out" "  /usr/sbin/nologin "
+
+out="$(run_help 'chsh -s /u')"
+assert_contains "chsh -s /u? shows /usr/sbin/nologin" "$out" "  /usr/sbin/nologin "
+assert_not_contains "chsh -s /u? hides /bin/bash" "$out" "  /bin/bash "
+
 out="$(run_help 'getent ')"
 assert_contains "getent ? shows passwd" "$out" "  passwd "
 assert_contains "getent ? shows group" "$out" "  group "
@@ -177,7 +219,8 @@ assert_contains "tar ? shows -x" "$out" "  -x "
 assert_contains "tar ? shows -z" "$out" "  -z "
 
 out="$(run_help 'ssh -o ')"
-assert_contains "ssh -o ? shows StrictHostKeyChecking=no" "$out" "  StrictHostKeyChecking=no "
+assert_contains "ssh -o ? shows StrictHostKeyChecking=no" "$out" "  StrictHostKeyChecking=no    "
+assert_contains "ssh -o ? aligns columns beyond 16 chars" "$out" "  UserKnownHostsFile=/dev/null "
 
 out="$(run_help 'git log ')"
 assert_contains "git log ? shows --oneline" "$out" "  --oneline "
@@ -219,9 +262,60 @@ assert_contains "dig ? shows +short" "$out" "  +short "
 out="$(run_help 'ps ')"
 assert_contains "ps ? shows aux" "$out" "  aux "
 
-# Chained command & mid-line cursor
+# Chained command, subshell, redirection & mid-line cursor
 out="$(run_help 'echo hi && ip r')"
 assert_contains "chained && ip r? shows route" "$out" "  route "
+
+out="$(run_help 'echo $(ip r')"
+assert_contains 'subshell $(ip r? shows route' "$out" "  route "
+
+out="$(run_help 'echo "$(ip r')"
+assert_contains 'quoted subshell "$(ip r? shows route' "$out" "  route "
+
+out="$(run_help 'echo $(ip route) ')"
+assert_contains 'after $(ip route) ? returns to echo' "$out" "No help data for 'echo' yet."
+
+out="$(run_help 'echo `ip route` ')"
+assert_contains 'after backtick `ip route` ? returns to echo' "$out" "No help data for 'echo' yet."
+
+out="$(run_help 'ip route show 2>&1 ')"
+assert_contains "redirection 2>&1 stays on ip route show" "$out" "  default "
+assert_not_contains "redirection 2>&1 does not treat 1 as command" "$out" "No help data for '1'"
+
+out="$(run_help 'ip route show &> /dev/null ')"
+assert_contains "redirection &> /dev/null stays on ip route show" "$out" "  default "
+
+out="$(run_help 'ip route show >/dev/null 2>&1 ')"
+assert_contains "redirection >/dev/null 2>&1 stays on ip route show" "$out" "  default "
+
+out="$(run_help 'ip route show > ')"
+assert_contains "redirection > ? shows <file>" "$out" "  <file> "
+assert_not_contains "redirection > ? hides <cr>" "$out" "  <cr>"
+
+out="$(run_help 'ip route show > "my log" ')"
+assert_contains 'redirection > "my log" ? stays on ip route show' "$out" "  default "
+
+out="$(run_help 'ip route show>log ')"
+assert_contains 'unspaced redirection >log ? stays on ip route show' "$out" "  default "
+
+# Prove ../ traversal never reads a .tsv file outside BASH_QHELP_DATA_DIR.
+trav_root="$(mktemp -d)"
+mkdir -p "$trav_root/data"
+printf 'secret\t--leaked\tShould never be read\n' > "$trav_root/secret.tsv"
+trav_out="$(
+    PS1='test$ ' \
+    BASH_QHELP_DATA_DIR="$trav_root/data" \
+    bash --norc --noprofile -i -c '
+        bind() { :; }
+        source "$1"
+        READLINE_LINE="../secret "
+        READLINE_POINT=${#READLINE_LINE}
+        _bash_qhelp_handle
+    ' _ "$PLUGIN" 2>/dev/null
+)"
+rm -rf "$trav_root"
+assert_contains "command with / is rejected" "$trav_out" "No help data for '../secret' yet."
+assert_not_contains "command with / does not read parent .tsv" "$trav_out" "--leaked"
 
 out="$(run_help 'ip route' 3)"
 assert_contains "mid-line cursor header" "$out" "test\$ ip ?route"
@@ -246,23 +340,51 @@ assert_literal "single quote" "echo 'hi"
 assert_literal "backslash escape" 'echo \'
 assert_literal "URL query" 'curl https://example.com'
 assert_literal "relative path" 'cat ./file'
+assert_literal "absolute path" 'cat /etc/ho'
+assert_literal "leading path command" '/usr/bin/l'
+assert_literal "sudo -u username argument" 'sudo -u sys'
+assert_literal "redirection filename glob" 'ip route show > foo'
 
-# Toggle on/off
-toggle_out="$(
+# Real Readline bind save/restore tests (no mock bind()).
+real_bind_p="$(
     BASH_QHELP_DATA_DIR="$DATA_DIR" \
     bash --norc --noprofile -i -c '
-        bind() { :; }
+        bind "\"?\": reverse-search-history"
         source "$1"
-        printf "init=%s\n" "$_BASH_QHELP_ENABLED"
         bash-qhelp-off
-        printf "off=%s\n" "$_BASH_QHELP_ENABLED"
-        bash-qhelp-on
-        printf "on=%s\n" "$_BASH_QHELP_ENABLED"
+        printf "OFF_P=%s\n" "$(bind -p | grep -F "\"?\":")"
+        source "$1"
+        printf "RELOAD_ENABLED=%s\n" "$_BASH_QHELP_ENABLED"
     ' _ "$PLUGIN" 2>/dev/null
 )"
-assert_contains "toggle init on" "$toggle_out" "init=1"
-assert_contains "toggle off" "$toggle_out" "off=0"
-assert_contains "toggle on" "$toggle_out" "on=1"
+assert_contains "real bind -p restored" "$real_bind_p" 'OFF_P="?": reverse-search-history'
+assert_contains "real double-source keeps off" "$real_bind_p" "RELOAD_ENABLED=0"
+
+real_bind_x="$(
+    BASH_QHELP_DATA_DIR="$DATA_DIR" \
+    bash --norc --noprofile -i -c '
+        bind -x "\"?\": printf \"%s\\n\" \"hi there\""
+        before="$(bind -X)"
+        source "$1"
+        bash-qhelp-off
+        after="$(bind -X)"
+        [[ "$before" == "$after" ]] && echo "MATCH_X=1" || printf "DIFF_X=[%s]vs[%s]\n" "$before" "$after"
+    ' _ "$PLUGIN" 2>/dev/null
+)"
+assert_contains "real bind -x with quotes restored verbatim" "$real_bind_x" "MATCH_X=1"
+
+real_bind_s="$(
+    BASH_QHELP_DATA_DIR="$DATA_DIR" \
+    bash --norc --noprofile -i -c '
+        bind "\"?\": \"macro-text\""
+        before="$(bind -s | grep -F "\"?\":")"
+        source "$1"
+        bash-qhelp-off
+        after="$(bind -s | grep -F "\"?\":")"
+        [[ -n "$before" && "$before" == "$after" ]] && echo "MATCH_S=1" || printf "DIFF_S=[%s]vs[%s]\n" "$before" "$after"
+    ' _ "$PLUGIN" 2>/dev/null
+)"
+assert_contains "real bind -s macro restored verbatim" "$real_bind_s" "MATCH_S=1"
 
 printf 'Tests: %d passed, %d failed\n' "$PASS" "$FAIL"
 ((FAIL == 0))
