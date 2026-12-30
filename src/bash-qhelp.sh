@@ -500,4 +500,43 @@ bash-qhelp-off() {
     _BASH_QHELP_ENABLED=0
 }
 
+bash-qhelp() {
+    local sub="${1:-}"
+    local cli="/usr/bin/bash-qhelp"
+    if [[ ! -x "$cli" ]]; then
+        cli="$_BASH_QHELP_SELF_DIR/../bin/bash-qhelp"
+    fi
+    if [[ ! -x "$cli" ]]; then
+        printf 'bash-qhelp: helper CLI not found\n' >&2
+        return 1
+    fi
+
+    local rc=0
+    case "$sub" in
+        enable)
+            BASH_QHELP_WRAPPED=1 BASH_QHELP_IN_BASH=1 "$cli" "$@" || rc=$?
+            if ((rc == 0)); then
+                bash-qhelp-on
+                printf 'Active in this Bash session (no source needed).\n'
+            fi
+            return "$rc"
+            ;;
+        disable)
+            BASH_QHELP_WRAPPED=1 BASH_QHELP_IN_BASH=1 "$cli" "$@" || rc=$?
+            if ((rc == 0)); then
+                bash-qhelp-off
+                printf 'Inactive in this Bash session.\n'
+            fi
+            return "$rc"
+            ;;
+        status)
+            BASH_QHELP_WRAPPED=1 BASH_QHELP_IN_BASH=1 BASH_QHELP_ACTIVE="${_BASH_QHELP_ENABLED:-0}" "$cli" "$@" || rc=$?
+            return "$rc"
+            ;;
+        *)
+            BASH_QHELP_WRAPPED=1 BASH_QHELP_IN_BASH=1 "$cli" "$@"
+            ;;
+    esac
+}
+
 bash-qhelp-on

@@ -497,6 +497,46 @@ if ((cli_status != 0)); then
 else
     fail "cli bogus subcommand should fail"
 fi
+
+# Verify systemctl-style status details, wrapped mode, and Zsh note suppression.
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" BASH_QHELP_ACTIVE=1 bash "$CLI" status || true)"
+assert_contains "cli status shows disabled dot" "$cli_out" "○ bash-qhelp — disabled"
+assert_contains "cli status shows Non-login Bash" "$cli_out" "Non-login Bash : disabled"
+assert_contains "cli status shows Login Bash" "$cli_out" "Login Bash"
+assert_contains "cli status shows active current shell" "$cli_out" "Current shell  : active"
+
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" BASH_QHELP_WRAPPED=1 BASH_QHELP_IN_BASH=1 SHELL=/bin/zsh bash "$CLI" enable)"
+assert_not_contains "cli wrapped enable hides source hint" "$cli_out" "Open a new Bash terminal"
+assert_not_contains "cli in-bash enable hides zsh note" "$cli_out" "login shell is 'zsh'"
+
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" BASH_QHELP_ACTIVE=0 bash "$CLI" status)"
+assert_contains "cli status shows enabled dot" "$cli_out" "● bash-qhelp — enabled"
+assert_contains "cli status shows inactive current shell" "$cli_out" "Current shell  : inactive"
+
+cli_rc_zsh="$cli_tmp/.bashrc_zsh"
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc_zsh" SHELL=/bin/zsh bash "$CLI" enable)"
+assert_contains "cli outside-bash enable shows zsh note" "$cli_out" "login shell is 'zsh'"
+
+# Verify shell wrapper toggles active session immediately without sourcing.
+wrap_rc="$cli_tmp/.bashrc_wrap"
+wrap_out="$(
+    BASH_QHELP_DATA_DIR="$DATA_DIR" \
+    BASH_QHELP_BASHRC="$wrap_rc" \
+    bash --norc --noprofile -i -c '
+        bind() { :; }
+        source "$1"
+        bash-qhelp status || true
+        bash-qhelp enable
+        printf "AFTER_ENABLE=%s\n" "$_BASH_QHELP_ENABLED"
+        bash-qhelp status
+        bash-qhelp disable
+        printf "AFTER_DISABLE=%s\n" "$_BASH_QHELP_ENABLED"
+    ' _ "$PLUGIN" 2>/dev/null
+)"
+assert_contains "wrapper status shows active" "$wrap_out" "Current shell  : active"
+assert_contains "wrapper enable activates immediately" "$wrap_out" "AFTER_ENABLE=1"
+assert_contains "wrapper enable prints no-source message" "$wrap_out" "no source needed"
+assert_contains "wrapper disable deactivates immediately" "$wrap_out" "AFTER_DISABLE=0"
 rm -rf "$cli_tmp"
 
 printf 'Tests: %d passed, %d failed\n' "$PASS" "$FAIL"

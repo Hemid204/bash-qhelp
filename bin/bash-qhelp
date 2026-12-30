@@ -64,12 +64,14 @@ cmd_enable() {
 
     printf '%s\n%s\n%s\n' "$MARK_START" "$SOURCE_LINE" "$MARK_END" >> "$RC_FILE"
     printf 'Enabled bash-qhelp in %s\n' "$RC_FILE"
-    printf 'Open a new Bash terminal or run: source %s\n' "$RC_FILE"
+    if [[ "${BASH_QHELP_WRAPPED:-0}" != "1" ]]; then
+        printf 'Open a new Bash terminal or run: source %s\n' "$RC_FILE"
+    fi
 
     if [[ ! -r "$PLUGIN_PATH" ]]; then
         printf 'Note: %s was not found (install the bash-qhelp package or source src/bash-qhelp.sh directly).\n' "$PLUGIN_PATH"
     fi
-    if [[ -n "${SHELL:-}" && "${SHELL##*/}" != "bash" ]]; then
+    if [[ "${BASH_QHELP_IN_BASH:-0}" != "1" && -n "${SHELL:-}" && "${SHELL##*/}" != "bash" ]]; then
         printf "Note: your default login shell is '%s'; bash-qhelp runs in Bash.\n" "${SHELL##*/}"
     fi
 }
@@ -115,19 +117,48 @@ cmd_disable() {
 
 cmd_status() {
     require_rc_path
-    local login_note="inactive"
+    local login_state="inactive"
     if [[ -r "$PROFILE_PATH" ]]; then
-        login_note="enabled via $PROFILE_PATH"
+        login_state="enabled ($PROFILE_PATH)"
+    fi
+
+    local use_color=0
+    if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
+        use_color=1
+    fi
+
+    local dot_on="●" dot_off="○" c_reset="" c_green="" c_gray=""
+    if ((use_color)); then
+        c_green=$'\033[32m'
+        c_gray=$'\033[90m'
+        c_reset=$'\033[0m'
+    fi
+
+    local current_line=""
+    if [[ -n "${BASH_QHELP_ACTIVE:-}" ]]; then
+        if [[ "$BASH_QHELP_ACTIVE" == "1" ]]; then
+            current_line="active"
+        else
+            current_line="inactive"
+        fi
     fi
 
     if is_enabled_in_rc; then
-        printf 'Non-login Bash (%s): enabled\n' "$RC_FILE"
-        printf 'Login Bash: %s\n' "$login_note"
+        printf '%s%s%s bash-qhelp — %senabled%s\n' "$c_green" "$dot_on" "$c_reset" "$c_green" "$c_reset"
+        printf '  Non-login Bash : enabled (%s)\n' "$RC_FILE"
+        printf '  Login Bash     : %s\n' "$login_state"
+        if [[ -n "$current_line" ]]; then
+            printf '  Current shell  : %s\n' "$current_line"
+        fi
         return 0
     fi
 
-    printf 'Non-login Bash (%s): disabled\n' "$RC_FILE"
-    printf 'Login Bash: %s\n' "$login_note"
+    printf '%s%s%s bash-qhelp — %sdisabled%s\n' "$c_gray" "$dot_off" "$c_reset" "$c_gray" "$c_reset"
+    printf '  Non-login Bash : disabled (%s)\n' "$RC_FILE"
+    printf '  Login Bash     : %s\n' "$login_state"
+    if [[ -n "$current_line" ]]; then
+        printf '  Current shell  : %s\n' "$current_line"
+    fi
     printf "Run 'bash-qhelp enable' to activate in desktop/non-login Bash terminals.\n"
     return 1
 }

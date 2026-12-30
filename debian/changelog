@@ -1,3 +1,14 @@
+bash-qhelp (0.3.3-1) unstable; urgency=medium
+
+  * Refresh 'bash-qhelp status' with systemctl-style summary (color dot on
+    TTY, aligned fields, and current shell state when run via wrapper).
+  * Add a 'bash-qhelp' shell wrapper in src/bash-qhelp.sh so enable and
+    disable apply immediately in the active Bash session without sourcing.
+  * Hide the Zsh login-shell note when already running inside Bash.
+  * Expand automated tests for the new status output and wrapper behavior.
+
+ -- Həmid Həsənli <hamidhasanlih@gmail.com>  Wed, 30 Dec 2026 11:35:00 +0400
+
 bash-qhelp (0.3.2-1) unstable; urgency=medium
 
   * Add /usr/bin/bash-qhelp helper CLI (enable, disable, status) for clean
