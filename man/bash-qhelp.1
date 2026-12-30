@@ -1,0 +1,49 @@
+.TH BASH\-QHELP 1 "December 2026" "bash\-qhelp 0.3.2" "User Commands"
+.SH NAME
+bash\-qhelp \- manage per\-user activation of the bash\-qhelp Bash plugin
+.SH SYNOPSIS
+.B bash\-qhelp
+.RI { enable | disable | status | \-h | \-\-help }
+.SH DESCRIPTION
+.B bash\-qhelp
+manages the activation block in
+.I ~/.bashrc
+so the
+.B bash\-qhelp
+context\-sensitive
+.B ?
+help plugin loads automatically in interactive non\-login Bash shells
+(such as desktop terminal tabs).
+.PP
+On Debian, login Bash shells already load the plugin via
+.IR /etc/profile.d/bash\-qhelp.sh .
+.SH COMMANDS
+.TP
+.B enable
+Append a managed activation block to
+.I ~/.bashrc
+if it is not already present.
+.TP
+.B disable
+Remove the activation block from
+.IR ~/.bashrc .
+.TP
+.B status
+Print whether
+.B bash\-qhelp
+is enabled in
+.I ~/.bashrc
+and exit with status 0 if enabled or 1 if disabled.
+.TP
+.BR \-h ", " \-\-help
+Display usage information and exit.
+.SH ENVIRONMENT
+.TP
+.B BASH_QHELP_BASHRC
+Overrides the target bashrc file path (default:
+.IR ~/.bashrc ).
+.SH SEE ALSO
+.BR bash\-qhelp (7),
+.BR bash (1)
+.SH AUTHOR
+Hemid204 <hamidhasanlih@gmail.com>

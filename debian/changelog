@@ -1,3 +1,13 @@
+bash-qhelp (0.3.2-1) unstable; urgency=medium
+
+  * Add /usr/bin/bash-qhelp helper CLI (enable, disable, status) for clean
+    per-user activation in ~/.bashrc without modifying /etc/bash.bashrc.
+  * Add debian/README.Debian and fresh-install note in debian/postinst.
+  * Add bash-qhelp(1) manual page, update bash-qhelp(7) and README.md, and
+    add automated tests for the helper CLI.
+
+ -- Həmid Həsənli <hamidhasanlih@gmail.com>  Tue, 29 Dec 2026 17:35:00 +0400
+
 bash-qhelp (0.3.1-1) unstable; urgency=medium
 
   * Fix sudo options, --, long flags, and quoted arguments.

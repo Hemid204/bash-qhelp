@@ -21,10 +21,11 @@ sudo apt install bash-qhelp
 ```
 Updates arrive via `sudo apt update && sudo apt upgrade`.
 
-For non-login shells (e.g. desktop terminal tabs), add this line to `~/.bashrc`:
+For non-login shells (e.g. desktop terminal tabs), run:
 ```bash
-[ -r /usr/share/bash-qhelp/src/bash-qhelp.sh ] && . /usr/share/bash-qhelp/src/bash-qhelp.sh
+bash-qhelp enable
 ```
+(Use `bash-qhelp status` to check or `bash-qhelp disable` to remove it from `~/.bashrc`.)
 
 Or run directly from source:
 ```bash

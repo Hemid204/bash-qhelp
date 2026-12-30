@@ -1,0 +1,152 @@
+#!/usr/bin/env bash
+# Manage per-user non-login Bash activation for bash-qhelp.
+set -euo pipefail
+
+RC_FILE="${BASH_QHELP_BASHRC:-${HOME:-}/.bashrc}"
+PLUGIN_PATH="/usr/share/bash-qhelp/src/bash-qhelp.sh"
+PROFILE_PATH="/etc/profile.d/bash-qhelp.sh"
+MARK_START="# >>> bash-qhelp >>>"
+MARK_END="# <<< bash-qhelp <<<"
+SOURCE_LINE="[ -r $PLUGIN_PATH ] && . $PLUGIN_PATH"
+
+usage() {
+    cat <<'EOF'
+Usage: bash-qhelp <command>
+
+Manage per-user activation in ~/.bashrc (for non-login interactive Bash shells):
+  enable    Add bash-qhelp activation block to ~/.bashrc
+  disable   Remove bash-qhelp activation block from ~/.bashrc
+  status    Show whether bash-qhelp is enabled in ~/.bashrc (exit 0 if enabled)
+  -h, --help  Show this help message
+
+In an active Bash session, use 'bash-qhelp-off' and 'bash-qhelp-on' to toggle '?'.
+EOF
+}
+
+require_rc_path() {
+    if [[ -z "${BASH_QHELP_BASHRC:-}" && -z "${HOME:-}" ]]; then
+        printf 'bash-qhelp: HOME is not set; cannot locate ~/.bashrc\n' >&2
+        exit 1
+    fi
+}
+
+is_enabled_in_rc() {
+    [[ -f "$RC_FILE" ]] || return 1
+    local line
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        if [[ "$line" == "$MARK_START" || "$line" == "$SOURCE_LINE" ]]; then
+            return 0
+        fi
+    done < "$RC_FILE"
+    return 1
+}
+
+cmd_enable() {
+    require_rc_path
+    if is_enabled_in_rc; then
+        printf 'bash-qhelp is already enabled in %s\n' "$RC_FILE"
+        return 0
+    fi
+
+    if [[ -e "$RC_FILE" && ! -f "$RC_FILE" ]]; then
+        printf 'bash-qhelp: %s is not a regular file\n' "$RC_FILE" >&2
+        exit 1
+    fi
+
+    if [[ -f "$RC_FILE" && -s "$RC_FILE" ]]; then
+        local last_char
+        last_char="$(tail -c 1 "$RC_FILE" 2>/dev/null || true)"
+        if [[ -n "$last_char" && "$last_char" != $'\n' ]]; then
+            printf '\n' >> "$RC_FILE"
+        fi
+        printf '\n' >> "$RC_FILE"
+    fi
+
+    printf '%s\n%s\n%s\n' "$MARK_START" "$SOURCE_LINE" "$MARK_END" >> "$RC_FILE"
+    printf 'Enabled bash-qhelp in %s\n' "$RC_FILE"
+    printf 'Open a new Bash terminal or run: source %s\n' "$RC_FILE"
+
+    if [[ ! -r "$PLUGIN_PATH" ]]; then
+        printf 'Note: %s was not found (install the bash-qhelp package or source src/bash-qhelp.sh directly).\n' "$PLUGIN_PATH"
+    fi
+    if [[ -n "${SHELL:-}" && "${SHELL##*/}" != "bash" ]]; then
+        printf "Note: your default login shell is '%s'; bash-qhelp runs in Bash.\n" "${SHELL##*/}"
+    fi
+}
+
+cmd_disable() {
+    require_rc_path
+    if [[ ! -f "$RC_FILE" ]]; then
+        printf 'bash-qhelp is not enabled in %s\n' "$RC_FILE"
+        return 0
+    fi
+
+    local tmp
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' RETURN
+
+    local line in_block=0 removed=0
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        if [[ "$line" == "$MARK_START" ]]; then
+            in_block=1
+            removed=1
+            continue
+        fi
+        if ((in_block)); then
+            if [[ "$line" == "$MARK_END" ]]; then
+                in_block=0
+            fi
+            continue
+        fi
+        if [[ "$line" == "$SOURCE_LINE" ]]; then
+            removed=1
+            continue
+        fi
+        printf '%s\n' "$line" >> "$tmp"
+    done < "$RC_FILE"
+
+    if ((removed)); then
+        cat "$tmp" > "$RC_FILE"
+        printf 'Disabled bash-qhelp in %s\n' "$RC_FILE"
+    else
+        printf 'bash-qhelp is not enabled in %s\n' "$RC_FILE"
+    fi
+}
+
+cmd_status() {
+    require_rc_path
+    local login_note="inactive"
+    if [[ -r "$PROFILE_PATH" ]]; then
+        login_note="enabled via $PROFILE_PATH"
+    fi
+
+    if is_enabled_in_rc; then
+        printf 'Non-login Bash (%s): enabled\n' "$RC_FILE"
+        printf 'Login Bash: %s\n' "$login_note"
+        return 0
+    fi
+
+    printf 'Non-login Bash (%s): disabled\n' "$RC_FILE"
+    printf 'Login Bash: %s\n' "$login_note"
+    printf "Run 'bash-qhelp enable' to activate in desktop/non-login Bash terminals.\n"
+    return 1
+}
+
+case "${1:-}" in
+    enable)
+        cmd_enable
+        ;;
+    disable)
+        cmd_disable
+        ;;
+    status)
+        cmd_status
+        ;;
+    -h|--help)
+        usage
+        ;;
+    *)
+        usage >&2
+        exit 2
+        ;;
+esac

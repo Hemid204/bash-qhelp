@@ -1,0 +1,28 @@
+bash-qhelp for Debian
+----------------------
+
+Login Bash shells:
+  /etc/profile.d/bash-qhelp.sh enables bash-qhelp automatically for
+  interactive login Bash sessions (such as SSH or 'bash -l').
+
+Non-login Bash shells (desktop terminal tabs):
+  Debian Policy prohibits packages from modifying /etc/bash.bashrc
+  (owned by the 'bash' package). To enable bash-qhelp automatically
+  in all interactive non-login Bash windows for your user, run:
+
+    bash-qhelp enable
+
+  To remove that line later:
+
+    bash-qhelp disable
+
+  To check the current activation state:
+
+    bash-qhelp status
+
+In-session toggle:
+  Inside an active Bash terminal, run 'bash-qhelp-off' or 'bash-qhelp-on'.
+
+Note on other shells:
+  bash-qhelp only supports GNU Bash (5.0+). If your default shell is Zsh
+  or another shell, start 'bash' first.

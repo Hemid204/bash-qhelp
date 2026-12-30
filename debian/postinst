@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ] && [ -z "$2" ]; then
+    echo "bash-qhelp is enabled automatically in login Bash shells."
+    echo "For desktop/non-login Bash terminals, run: bash-qhelp enable"
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -415,5 +415,89 @@ for f in "$DATA_DIR"/*.tsv; do
 done
 ((ctx_mismatch == 0)) && pass
 
+CLI="$REPO_ROOT/bin/bash-qhelp"
+
+# Verify bash-qhelp helper CLI syntax and behavior in an isolated temp file.
+if bash -n "$CLI"; then
+    pass
+else
+    fail "bash -n syntax check failed for $CLI"
+fi
+
+cli_tmp="$(mktemp -d)"
+cli_rc="$cli_tmp/.bashrc"
+cli_status=0
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" status)" || cli_status=$?
+if ((cli_status == 1)); then
+    pass
+else
+    fail "cli status on missing bashrc expected exit 1, got $cli_status"
+fi
+assert_contains "cli status disabled output" "$cli_out" "disabled"
+
+printf 'export FOO=bar' > "$cli_rc"
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" enable)"
+assert_contains "cli enable output" "$cli_out" "Enabled bash-qhelp"
+assert_contains "cli enable keeps existing line" "$(cat "$cli_rc")" "export FOO=bar"
+assert_contains "cli enable adds marker start" "$(cat "$cli_rc")" "# >>> bash-qhelp >>>"
+assert_contains "cli enable adds source line" "$(cat "$cli_rc")" "/usr/share/bash-qhelp/src/bash-qhelp.sh"
+assert_contains "cli enable adds marker end" "$(cat "$cli_rc")" "# <<< bash-qhelp <<<"
+
+# Ensure missing trailing newline did not glue marker to previous line.
+if grep -q '^export FOO=bar$' "$cli_rc"; then
+    pass
+else
+    fail "cli enable glued marker onto line without trailing newline"
+fi
+
+# Idempotent enable: second run does not duplicate block.
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" enable)"
+assert_contains "cli enable idempotent message" "$cli_out" "already enabled"
+if (($(grep -c '# >>> bash-qhelp >>>' "$cli_rc") == 1)); then
+    pass
+else
+    fail "cli enable duplicated marker block"
+fi
+
+cli_status=0
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" status)" || cli_status=$?
+if ((cli_status == 0)); then
+    pass
+else
+    fail "cli status after enable expected exit 0, got $cli_status"
+fi
+assert_contains "cli status enabled output" "$cli_out" "enabled"
+
+# Disable removes managed block and preserves unrelated content.
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" disable)"
+assert_contains "cli disable output" "$cli_out" "Disabled bash-qhelp"
+assert_contains "cli disable keeps existing line" "$(cat "$cli_rc")" "export FOO=bar"
+assert_not_contains "cli disable removes marker start" "$(cat "$cli_rc")" "# >>> bash-qhelp >>>"
+assert_not_contains "cli disable removes source line" "$(cat "$cli_rc")" "/usr/share/bash-qhelp/src/bash-qhelp.sh"
+
+# Legacy un-marked manual source line is detected and cleanly removed.
+printf 'export KEEP=1\n[ -r /usr/share/bash-qhelp/src/bash-qhelp.sh ] && . /usr/share/bash-qhelp/src/bash-qhelp.sh\n' > "$cli_rc"
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" enable)"
+assert_contains "cli enable recognizes manual line" "$cli_out" "already enabled"
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" disable)"
+assert_contains "cli disable removes manual line" "$cli_out" "Disabled bash-qhelp"
+assert_contains "cli disable keeps KEEP=1" "$(cat "$cli_rc")" "export KEEP=1"
+assert_not_contains "cli disable removed manual source line" "$(cat "$cli_rc")" "/usr/share/bash-qhelp/src/bash-qhelp.sh"
+
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" disable)"
+assert_contains "cli disable when already off" "$cli_out" "not enabled"
+
+cli_out="$(BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" --help)"
+assert_contains "cli --help prints usage" "$cli_out" "Usage: bash-qhelp"
+
+cli_status=0
+BASH_QHELP_BASHRC="$cli_rc" bash "$CLI" bogus >/dev/null 2>&1 || cli_status=$?
+if ((cli_status != 0)); then
+    pass
+else
+    fail "cli bogus subcommand should fail"
+fi
+rm -rf "$cli_tmp"
+
 printf 'Tests: %d passed, %d failed\n' "$PASS" "$FAIL"
 ((FAIL == 0))

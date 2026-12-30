@@ -1,4 +1,4 @@
-.TH BASH\-QHELP 7 "December 2026" "bash\-qhelp 0.3.1" "Miscellaneous Information Manual"
+.TH BASH\-QHELP 7 "December 2026" "bash\-qhelp 0.3.2" "Miscellaneous Information Manual"
 .SH NAME
 bash\-qhelp \- Cisco IOS \(aq?\(aq style context\-sensitive help plugin for Bash
 .SH DESCRIPTION
@@ -22,7 +22,24 @@ A leading
 .B sudo
 is handled transparently.
 .SH COMMANDS
-The plugin provides two shell functions to toggle the key binding in the
+The package installs a helper CLI tool
+.BR bash\-qhelp (1)
+to manage per\-user activation in
+.IR ~/.bashrc :
+.TP
+.B bash\-qhelp enable
+Add the managed activation block to
+.IR ~/.bashrc .
+.TP
+.B bash\-qhelp disable
+Remove the activation block from
+.IR ~/.bashrc .
+.TP
+.B bash\-qhelp status
+Report whether activation is enabled in
+.IR ~/.bashrc .
+.PP
+The plugin also provides two shell functions to toggle the key binding in the
 current session:
 .TP
 .B bash\-qhelp\-on
@@ -76,8 +93,9 @@ On Debian systems,
 enables
 .B bash\-qhelp
 automatically for interactive login Bash shells.
-For non\-login interactive shells (such as desktop terminal tabs), add the
-following line to
+For non\-login interactive shells (such as desktop terminal tabs), run
+.B bash\-qhelp enable
+or add the following line to
 .IR ~/.bashrc :
 .PP
 .RS
@@ -94,6 +112,10 @@ command definition files (default:
 .IR /usr/share/bash\-qhelp/data ).
 .SH FILES
 .TP
+.I /usr/bin/bash\-qhelp
+Helper CLI to enable, disable, or inspect per\-user activation in
+.IR ~/.bashrc .
+.TP
 .I /usr/share/bash\-qhelp/src/bash\-qhelp.sh
 Main plugin script.
 .TP
@@ -103,6 +125,7 @@ Tab\-separated command help definitions.
 .I /etc/profile.d/bash\-qhelp.sh
 Login shell activation snippet.
 .SH SEE ALSO
+.BR bash\-qhelp (1),
 .BR bash (1)
 .SH AUTHOR
 Hemid204 <hamidhasanlih@gmail.com>
